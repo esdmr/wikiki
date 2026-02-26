@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ESNext",
+    "module": "None",
+    "strict": true,
+    "incremental": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
+    "noErrorTruncation": true,
+    "noFallthroughCasesInSwitch": true,
+    "rootDir": ".",
+    "skipDefaultLibCheck": true,
+    "useDefineForClassFields": true,
+    "useUnknownInCatchVariables": true,
+    "verbatimModuleSyntax": true
+  }
+}

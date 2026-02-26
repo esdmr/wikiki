@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Wikiki</title>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script src="src/index.js" data-p="/" data-k="js" data-s="u"></script>
+		<script src="src/run.js" data-p="/run" data-k="js" data-s="u"></script>
+		<script src="src/hooks.js" data-p="/hooks" data-k="js" data-s="u"></script>
+		<script
+			src="src/bundle.js"
+			data-p="/bundle"
+			data-k="js"
+			data-s="u"
+		></script>
+		<script src="src/ui.js" data-p="/ui" data-k="js" data-s="u"></script>
+		<script src="src/save.js" data-p="/save" data-k="js" data-s="u"></script>
+		<script type="text/html" data-p="/ui/apps" data-k="html" data-s="g">
+			<main slot="menu">
+				<h1>Apps</h1>
+				<form onsubmit="uiSubmit(event, 'open')">
+					<button name="page" value="clicker">Clicker</button>,
+					<button name="page" value="todo-list">To-do List</button>,
+					<button name="page" value="resources">Resources</button>.
+				</form>
+			</main>
+			<nav slot="back" hidden>
+				<form onsubmit="uiSubmit(event, 'close')">
+					<button>Back</button>
+				</form>
+			</nav>
+			<main slot="content" hidden></main>
+		</script>
+		<script type="text/plain" data-p="/ui/apps/open" data-k="js" data-s="g">
+			const {create} = await require('/ui');
+
+			exports.handleEvent = (ui, event, data) => {
+				const target = data.get('page');
+				ui.getSlot('menu').hidden = true;
+				ui.getSlot('back').hidden = false;
+				ui.getSlot('content').hidden = false;
+				ui.getSlot('content').replaceChildren(create('/ui/apps/_/' + target));
+			};
+		</script>
+		<script type="text/plain" data-p="/ui/apps/close" data-k="js" data-s="g">
+			exports.handleEvent = (ui) => {
+				ui.getSlot('menu').hidden = false;
+				ui.getSlot('back').hidden = true;
+				ui.getSlot('content').hidden = true;
+				ui.getSlot('content').replaceChildren();
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/clicker"
+			data-k="html"
+			data-s="g"
+		>
+			<h1>Counter</h1>
+			<p>You've cliked the button <span slot="times">0</span> times.</p>
+			<button onclick="uiEvent(event, 'increment')">increment</button>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/clicker/increment"
+			data-k="js"
+			data-s="g"
+		>
+			exports.handleEvent = (ui) => {
+				ui.getSlot('times').textContent++;
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/todo-list"
+			data-k="html"
+			data-s="g"
+		>
+			<h1>List</h1>
+			<ul slot="list"></ul>
+			<form onsubmit="uiSubmit(event, 'add')">
+				<label>
+					New item:
+					<input type="text" name="content" required />
+				</label>
+				<button>Add to list</button>
+			</form>
+			<p>
+				Note: This whole thing is inaccessible. <code>ul-li</code> and custom
+				elements do not mix and match. Well, unless you use a non-autonomous
+				custom element, but that is not happening in <code>/ui</code>.
+			</p>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/todo-list/add"
+			data-k="js"
+			data-s="g"
+		>
+			const {create} = await require('/ui');
+
+			exports.handleEvent = (ui, event, data) => {
+				const element = create('/ui/apps/_/todo-list/item');
+				element.dataset.content = data.get('content');
+				ui.getSlot('list').append(element);
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/todo-list/item"
+			data-k="html"
+			data-s="g"
+		>
+			<li>
+				<span slot="content"></span>
+				<form onsubmit="uiSubmit(event, 'delete')">
+					<button>Delete</button>
+				</form>
+			</li>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/todo-list/item/init"
+			data-k="js"
+			data-s="g"
+		>
+			exports.handleEvent = (ui) => {
+				ui.getSlot('content').textContent = ui.dataset.content;
+				delete ui.dataset.content;
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/todo-list/item/delete"
+			data-k="js"
+			data-s="g"
+		>
+			exports.handleEvent = (ui) => {
+				ui.remove();
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/resources"
+			data-k="html"
+			data-s="g"
+		>
+			<h1>Resources</h1>
+			<button onclick="uiEvent(event, 'bundle')">Bundle</button>
+			<button onclick="uiEvent(event, 'init')">Refresh</button>
+			<button onclick="uiEvent(event, 'new')">New</button>
+			<table>
+				<thead>
+					<tr>
+						<th align="left">Path</th>
+						<th>Kind</th>
+						<th>Scope</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody slot="list"></tbody>
+			</table>
+			<dialog slot="dialog" onclose="uiEvent(event, 'clear')">
+				<form method="dialog"><button>Close</button></form>
+				<div slot="editor"></div>
+			</dialog>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/init"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+			const {create} = await require('/ui');
+
+			exports.handleEvent = async (ui) => {
+				const items = wikiki.list('/', {recursive: true});
+				ui.getSlot('list').replaceChildren(
+					...Array.from(items, i => {
+						const elem = create('/ui/apps/_/resources/item');
+						elem.dataset.p = i;
+						return elem;
+					})
+				);
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/bundle"
+			data-k="js"
+			data-s="g"
+		>
+			const bundler = await require('/bundle');
+
+			exports.handleEvent = async (ui, event) => {
+				const {currentTarget} = event;
+				currentTarget.disabled = true;
+				currentTarget.textContent = 'Bundling';
+				await bundler.bundle();
+				currentTarget.disabled = false;
+				currentTarget.textContent = 'Bundled';
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/new"
+			data-k="js"
+			data-s="g"
+		>
+			const {create} = await require('/ui');
+
+			exports.handleEvent = async (ui, event) => {
+				ui.getSlot('editor').replaceChildren(create('/ui/apps/_/resources/editor'));
+				ui.getSlot('dialog').showModal();
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/clear"
+			data-k="js"
+			data-s="g"
+		>
+			exports.handleEvent = async (ui, event) => {
+				ui.getSlot('editor').replaceChildren();
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/resources/editor"
+			data-k="html"
+			data-s="g"
+		>
+			<form method="dialog" onsubmit="uiEvent(event, 'apply')" slot="form">
+				<h2 slot="heading">Editor</h2>
+				<div>
+					<label>Path <input name="path" required /></label>
+				</div>
+				<div>
+					<label>Kind <input name="kind" /></label>
+				</div>
+				<div>
+					<label>
+						Scope
+						<select name="scope">
+							<option value="u">Universal</option>
+							<option value="g" selected>Global</option>
+							<option value="l">Local (Not Implemented)</option>
+							<option value="i">Isolated (Not Implemented)</option>
+							<option value="">Static</option>
+						</select>
+					</label>
+				</div>
+				<div>
+					<label>
+						<input type="checkbox" name="external" />
+						External
+					</label>
+				</div>
+				<div>
+					<label>
+						Content<br />
+						<textarea rows="24" cols="80" name="content"></textarea>
+					</label>
+				</div>
+				<button>Apply</button>
+			</form>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/editor/init"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+
+			exports.handleEvent = (ui) => {
+				if (!ui.dataset.p) return;
+				const form = ui.getSlot('form');
+				form.elements.path.value = ui.dataset.p;
+				const resource = wikiki.read(ui.dataset.p);
+				if (!resource) return;
+				form.elements.path.value = resource.path;
+				form.elements.kind.value = resource.kind;
+				form.elements.scope.value = resource.scope;
+				const {source} = resource;
+				form.elements.external.checked = source.type === 'external';
+				form.elements.content.value = source.type === 'external' ? source.src : source.text;
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/editor/apply"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+
+			exports.handleEvent = async (ui, event) => {
+				const data = new FormData(event.target, event.submitter);
+				const resource = new wikiki.Resource({
+					path: data.get('path'),
+					kind: data.get('kind'),
+					scope: data.get('scope'),
+					source: data.get('external')
+						? {type: 'external', src: data.get('content')}
+						: {type: 'inline', text: data.get('content')}
+				});
+				await wikiki.write(resource);
+			};
+		</script>
+		<script
+			type="text/html"
+			data-p="/ui/apps/_/resources/item"
+			data-k="html"
+			data-s="g"
+		>
+			<tr>
+				<th align="left"><code slot="path"></code></th>
+				<th><code slot="kind"></code></th>
+				<th><code slot="scope"></code></th>
+				<th>
+					<button onclick="uiEvent(event, 'edit')">Edit</button>
+					<button onclick="uiEvent(event, 'delete')">Delete</button>
+				</th>
+			</tr>
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/item/init"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+
+			exports.handleEvent = (ui) => {
+				const resource = wikiki.read(ui.dataset.p);
+				ui.style.display = 'contents';
+				ui.getSlot('path').textContent = resource.path;
+				ui.getSlot('kind').textContent = resource.kind;
+				ui.getSlot('scope').textContent = resource.scope;
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/item/edit"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+			const {create} = await require('/ui');
+
+			exports.handleEvent = (ui) => {
+				// FIXME: custom events isn't implemented yet...
+				const parent = ui.closest('wikiki-ui[src="/ui/apps/_/resources"]');
+				const elem = create('/ui/apps/_/resources/editor');
+				elem.dataset.p = ui.dataset.p;
+				parent.getSlot('editor').replaceChildren(elem);
+				parent.getSlot('dialog').showModal();
+			};
+		</script>
+		<script
+			type="text/plain"
+			data-p="/ui/apps/_/resources/item/delete"
+			data-k="js"
+			data-s="g"
+		>
+			const wikiki = await require('/');
+
+			exports.handleEvent = async (ui) => {
+				if (await wikiki.delete(ui.dataset.p)) {
+					ui.remove();
+				}
+			};
+		</script>
+	</head>
+	<body>
+		<noscript>
+			<h1>Wikiki</h1>
+			<p>Wikiki is a JavaScript-based user wiki.</p>
+			<p>
+				Wikiki requires JavaScript to function. Please enable it and reload this
+				page to continue.
+			</p>
+		</noscript>
+		<wikiki-ui src="/ui/apps"></wikiki-ui>
+	</body>
+</html>
