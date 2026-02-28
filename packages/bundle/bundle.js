@@ -1,24 +1,24 @@
 "use strict";
 
 class WikikiBundler {
-	#wikiki;
+	#core;
 
 	/**
-	 * @param {Wikiki} wikiki
+	 * @param {Wikiki} core
 	 */
-	constructor(wikiki) {
-		this.#wikiki = wikiki;
+	constructor(core) {
+		this.#core = core;
 	}
 
 	async bundle() {
-		const items = this.#wikiki.list("/", { recursive: true });
+		const items = this.#core.list("/", { recursive: true });
 		console.group("Got request to bundle.");
 
 		try {
 			console.log("Dispatching bundle lifecycle event...");
 
 			if (
-				!(await this.#wikiki.dispatchEvent(
+				!(await this.#core.dispatchEvent(
 					new Event("bundle", { cancelable: true }),
 				))
 			) {
@@ -32,7 +32,7 @@ class WikikiBundler {
 
 			for (const i of items) {
 				try {
-					const resource = this.#wikiki.read(i);
+					const resource = this.#core.read(i);
 					if (!resource || resource.source.type === "inline") continue;
 					let text = await resource.text();
 

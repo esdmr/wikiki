@@ -126,16 +126,16 @@ class WikikiUiElement extends HTMLElement {
 class WikikiUi {
 	/** @readonly */ Element = WikikiUiElement;
 
-	#wikiki;
-	#wikikiRunnerDispatch;
+	/** @readonly */ #core;
+	/** @readonly */ #runnerDispatch;
 
 	/**
-	 * @param {Wikiki} wikiki
-	 * @param {WikikiRunnerDispatch} wikikiRunnerDispatch
+	 * @param {Wikiki} core
+	 * @param {WikikiRunnerDispatch} runnerDispatch
 	 */
-	constructor(wikiki, wikikiRunnerDispatch) {
-		this.#wikiki = wikiki;
-		this.#wikikiRunnerDispatch = wikikiRunnerDispatch;
+	constructor(core, runnerDispatch) {
+		this.#core = core;
+		this.#runnerDispatch = runnerDispatch;
 	}
 
 	#onBoot = () => {
@@ -144,9 +144,9 @@ class WikikiUi {
 	};
 
 	setup() {
-		WikikiUiElement.wikiki = this.#wikiki;
-		WikikiUiElement.wikikiRunnerDispatch = this.#wikikiRunnerDispatch;
-		this.#wikiki.addEventListener("boot", this.#onBoot, { once: true });
+		WikikiUiElement.wikiki = this.#core;
+		WikikiUiElement.wikikiRunnerDispatch = this.#runnerDispatch;
+		this.#core.addEventListener("boot", this.#onBoot, { once: true });
 		return this;
 	}
 
