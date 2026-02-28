@@ -151,11 +151,11 @@ class WikikiUi {
 	}
 
 	/**
-	 * @param {string} path
+	 * @param {string | WikikiPath} path
 	 */
 	create(path) {
 		const element = document.createElement("wikiki-ui");
-		element.setAttribute("src", path);
+		element.setAttribute("src", String(path));
 		return element;
 	}
 }
@@ -185,7 +185,7 @@ function ui(element) {
 
 /**
  * @param {Event} event
- * @param {string} hookPath
+ * @param {string | WikikiPath} hookPath
  * @param {string} [hookName]
  * @param {...unknown} args
  */
@@ -216,7 +216,7 @@ async function uiEvent(event, hookPath, hookName = event.type, ...args) {
 
 /**
  * @param {SubmitEvent} event
- * @param {string} hookPath
+ * @param {string | WikikiPath} hookPath
  * @param {string} [hookName]
  * @param {...unknown} args
  */

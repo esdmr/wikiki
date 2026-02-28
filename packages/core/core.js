@@ -528,10 +528,10 @@ class Wikiki extends WikikiTarget {
 	}
 
 	/**
-	 * @param {string} path
+	 * @param {string | WikikiPath} path
 	 */
 	read(path) {
-		return this.#resources.get(path);
+		return this.#resources.get(String(path));
 	}
 
 	/**

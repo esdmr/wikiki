@@ -27,7 +27,7 @@ class WikikiJsRunner {
 		const api = {};
 		await fn(
 			/**
-			 * @param {string} path
+			 * @param {string | WikikiPath} path
 			 */
 			async (path) => {
 				return this.#runnerDispatch.run(
