@@ -33,7 +33,7 @@ class WikikiRunnerDispatch {
 					"exports",
 					"'use strict';\n" +
 						text +
-						`\n//# sourceURL=wikiki://${encodeURI(resource.path)}`
+						`\n//# sourceURL=wikiki://${encodeURI(resource.path)}`,
 				);
 				Object.defineProperty(fn, "name", {
 					value: "wikiki://" + resource.path,
@@ -47,7 +47,7 @@ class WikikiRunnerDispatch {
 					async (path) => {
 						return this.run(new WikikiPath(resource.path).resolve(path));
 					},
-					api
+					api,
 				);
 				return api;
 			},
@@ -155,7 +155,7 @@ class WikikiRunnerDispatch {
 	registerRunner(kind, runner) {
 		if (this.#runners.has(kind)) {
 			throw new Error(
-				"A builtin runner has already been registered for this resource kind"
+				"A builtin runner has already been registered for this resource kind",
 			);
 		}
 

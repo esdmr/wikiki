@@ -19,7 +19,7 @@ class WikikiBundler {
 
 			if (
 				!(await this.#wikiki.dispatchEvent(
-					new Event("bundle", { cancelable: true })
+					new Event("bundle", { cancelable: true }),
 				))
 			) {
 				console.info("Bundle lifecycle event was cancelled.");
@@ -27,7 +27,7 @@ class WikikiBundler {
 			}
 
 			console.log(
-				"Bundle lifecycle event is done. Bundling external resources..."
+				"Bundle lifecycle event is done. Bundling external resources...",
 			);
 
 			for (const i of items) {

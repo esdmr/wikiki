@@ -1,6 +1,7 @@
 "use strict";
 
 const JAVASCRIPT_MEDIA_TYPES = new Set([
+	"",
 	"text/javascript",
 	"application/javascript",
 	"application/ecmascript",
@@ -21,7 +22,6 @@ const JAVASCRIPT_MEDIA_TYPES = new Set([
 
 const SPECIAL_TYPES = new Set([
 	...JAVASCRIPT_MEDIA_TYPES,
-	"",
 	"module",
 	"importmap",
 	"speculationrules",
@@ -169,7 +169,7 @@ class WikikiResource {
 		if (value.text.includes("</" + "script>")) {
 			throw new Error(
 				"Cannot set inline content to something which has the substring </" +
-					"script>"
+					"script>",
 			);
 		}
 
@@ -378,7 +378,7 @@ class WikikiTarget {
 			} catch (error) {
 				console.error(
 					"Error while running an event handler. Ignoring it.",
-					error
+					error,
 				);
 			}
 
@@ -410,10 +410,10 @@ class Wikiki extends WikikiTarget {
 			console.warn(
 				"Resource <",
 				resource,
-				"> was marked with a special media type, but it is not in the universal scope. Something weird is going on. Proceed with caution."
+				"> was marked with a special media type, but it is not in the universal scope. Something weird is going on. Proceed with caution.",
 			);
 			await this.dispatchEvent(
-				new WikikiResourceEvent("abnormallyPreloaded", resource)
+				new WikikiResourceEvent("abnormallyPreloaded", resource),
 			);
 		}
 
@@ -421,10 +421,10 @@ class Wikiki extends WikikiTarget {
 			console.warn(
 				"Resource <",
 				resource,
-				"> was in the universal scope, but it is not marked with a JavaScript media type. This will probably break something!"
+				"> was in the universal scope, but it is not marked with a JavaScript media type. This will probably break something!",
 			);
 			await this.dispatchEvent(
-				new WikikiResourceEvent("abnormallyMissing", resource)
+				new WikikiResourceEvent("abnormallyMissing", resource),
 			);
 		}
 
@@ -435,10 +435,10 @@ class Wikiki extends WikikiTarget {
 				"> has a denormalized path.",
 				resource.scope === "u"
 					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
-					: "Ignoring it. This might break something!"
+					: "Ignoring it. This might break something!",
 			);
 			await this.dispatchEvent(
-				new WikikiResourceEvent("denormalized", resource)
+				new WikikiResourceEvent("denormalized", resource),
 			);
 			return false;
 		}
@@ -454,10 +454,10 @@ class Wikiki extends WikikiTarget {
 				">.",
 				resource.scope === "u"
 					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
-					: "Ignoring it. This might break something!"
+					: "Ignoring it. This might break something!",
 			);
 			await this.dispatchEvent(
-				new WikikiResourceEvent("duplicated", resource, oldResource)
+				new WikikiResourceEvent("duplicated", resource, oldResource),
 			);
 			return false;
 		}
@@ -466,7 +466,7 @@ class Wikiki extends WikikiTarget {
 			await this.dispatchEvent(
 				new WikikiResourceEvent("discovered", resource, undefined, {
 					cancelable: true,
-				})
+				}),
 			)
 		) {
 			this.#resources.set(resource.path, resource);
@@ -505,12 +505,12 @@ class Wikiki extends WikikiTarget {
 						? resource.abnormallyMissing
 							? "It was admitted and reloaded."
 							: "It was admitted."
-						: "It was barred."
+						: "It was barred.",
 				);
 			}
 
 			console.log(
-				"Done discovering resources. Dispatching boot lifecycle event..."
+				"Done discovering resources. Dispatching boot lifecycle event...",
 			);
 
 			await this.dispatchEvent(new Event("boot"));
@@ -567,7 +567,7 @@ class Wikiki extends WikikiTarget {
 			!(await this.dispatchEvent(
 				new WikikiResourceEvent("write", resource, oldResource, {
 					cancelable: true,
-				})
+				}),
 			))
 		) {
 			console.debug(
@@ -575,7 +575,7 @@ class Wikiki extends WikikiTarget {
 				resource,
 				">, replacing <",
 				oldResource,
-				">. Write event was cancelled."
+				">. Write event was cancelled.",
 			);
 			return false;
 		}
@@ -593,7 +593,7 @@ class Wikiki extends WikikiTarget {
 			resource,
 			">, replacing <",
 			oldResource,
-			">."
+			">.",
 		);
 		return true;
 	}
@@ -609,13 +609,13 @@ class Wikiki extends WikikiTarget {
 			!(await this.dispatchEvent(
 				new WikikiResourceEvent("delete", oldResource, undefined, {
 					cancelable: true,
-				})
+				}),
 			))
 		) {
 			console.debug(
 				"Rejecting to delete the resource <",
 				oldResource,
-				">. Delete event was cancelled."
+				">. Delete event was cancelled.",
 			);
 			return false;
 		}

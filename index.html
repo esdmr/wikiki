@@ -1,22 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 	<head>
 		<meta charset="utf-8" />
 		<title>Wikiki</title>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<script src="src/index.js" data-p="/" data-k="js" data-s="u"></script>
-		<script src="src/run.js" data-p="/run" data-k="js" data-s="u"></script>
-		<script src="src/hooks.js" data-p="/hooks" data-k="js" data-s="u"></script>
 		<script
-			src="src/bundle.js"
-			data-p="/bundle"
-			data-k="js"
-			data-s="u"
+			src="packages/core/core.js"
+			data-path="/"
+			data-kind="js"
+			data-scope="u"
 		></script>
-		<script src="src/ui.js" data-p="/ui" data-k="js" data-s="u"></script>
-		<script src="src/save.js" data-p="/save" data-k="js" data-s="u"></script>
-		<script type="text/html" data-p="/ui/apps" data-k="html" data-s="g">
+		<script
+			src="packages/run/run.js"
+			data-path="/run"
+			data-kind="js"
+			data-scope="u"
+		></script>
+		<script
+			src="packages/hooks/hooks.js"
+			data-path="/hooks"
+			data-kind="js"
+			data-scope="u"
+		></script>
+		<script
+			src="packages/bundle/bundle.js"
+			data-path="/bundle"
+			data-kind="js"
+			data-scope="u"
+		></script>
+		<script
+			src="packages/ui/ui.js"
+			data-path="/ui"
+			data-kind="js"
+			data-scope="u"
+		></script>
+		<script
+			src="packages/save/save.js"
+			data-path="/save"
+			data-kind="js"
+			data-scope="u"
+		></script>
+		<script
+			type="text/html"
+			data-path="/ui/apps"
+			data-kind="html"
+			data-scope="g"
+		>
 			<main slot="menu">
 				<h1>Apps</h1>
 				<form onsubmit="uiSubmit(event, 'open')">
@@ -32,7 +62,12 @@
 			</nav>
 			<main slot="content" hidden></main>
 		</script>
-		<script type="text/plain" data-p="/ui/apps/open" data-k="js" data-s="g">
+		<script
+			type="text/plain"
+			data-path="/ui/apps/open"
+			data-kind="js"
+			data-scope="g"
+		>
 			const {create} = await require('/ui');
 
 			exports.handleEvent = (ui, event, data) => {
@@ -43,7 +78,12 @@
 				ui.getSlot('content').replaceChildren(create('/ui/apps/_/' + target));
 			};
 		</script>
-		<script type="text/plain" data-p="/ui/apps/close" data-k="js" data-s="g">
+		<script
+			type="text/plain"
+			data-path="/ui/apps/close"
+			data-kind="js"
+			data-scope="g"
+		>
 			exports.handleEvent = (ui) => {
 				ui.getSlot('menu').hidden = false;
 				ui.getSlot('back').hidden = true;
@@ -53,9 +93,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/clicker"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/clicker"
+			data-kind="html"
+			data-scope="g"
 		>
 			<h1>Counter</h1>
 			<p>You've cliked the button <span slot="times">0</span> times.</p>
@@ -63,9 +103,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/clicker/increment"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/clicker/increment"
+			data-kind="js"
+			data-scope="g"
 		>
 			exports.handleEvent = (ui) => {
 				ui.getSlot('times').textContent++;
@@ -73,9 +113,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/todo-list"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/todo-list"
+			data-kind="html"
+			data-scope="g"
 		>
 			<h1>List</h1>
 			<ul slot="list"></ul>
@@ -94,9 +134,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/todo-list/add"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/todo-list/add"
+			data-kind="js"
+			data-scope="g"
 		>
 			const {create} = await require('/ui');
 
@@ -108,9 +148,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/todo-list/item"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/todo-list/item"
+			data-kind="html"
+			data-scope="g"
 		>
 			<li>
 				<span slot="content"></span>
@@ -121,9 +161,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/todo-list/item/init"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/todo-list/item/init"
+			data-kind="js"
+			data-scope="g"
 		>
 			exports.handleEvent = (ui) => {
 				ui.getSlot('content').textContent = ui.dataset.content;
@@ -132,9 +172,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/todo-list/item/delete"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/todo-list/item/delete"
+			data-kind="js"
+			data-scope="g"
 		>
 			exports.handleEvent = (ui) => {
 				ui.remove();
@@ -142,9 +182,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/resources"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/resources"
+			data-kind="html"
+			data-scope="g"
 		>
 			<h1>Resources</h1>
 			<button onclick="uiEvent(event, 'bundle')">Bundle</button>
@@ -168,9 +208,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/init"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/init"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 			const {create} = await require('/ui');
@@ -180,7 +220,7 @@
 				ui.getSlot('list').replaceChildren(
 					...Array.from(items, i => {
 						const elem = create('/ui/apps/_/resources/item');
-						elem.dataset.p = i;
+						elem.dataset.path = i;
 						return elem;
 					})
 				);
@@ -188,9 +228,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/bundle"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/bundle"
+			data-kind="js"
+			data-scope="g"
 		>
 			const bundler = await require('/bundle');
 
@@ -205,9 +245,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/new"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/new"
+			data-kind="js"
+			data-scope="g"
 		>
 			const {create} = await require('/ui');
 
@@ -218,9 +258,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/clear"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/clear"
+			data-kind="js"
+			data-scope="g"
 		>
 			exports.handleEvent = async (ui, event) => {
 				ui.getSlot('editor').replaceChildren();
@@ -228,9 +268,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/resources/editor"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/resources/editor"
+			data-kind="html"
+			data-scope="g"
 		>
 			<form method="dialog" onsubmit="uiEvent(event, 'apply')" slot="form">
 				<h2 slot="heading">Editor</h2>
@@ -269,17 +309,17 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/editor/init"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/editor/init"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 
 			exports.handleEvent = (ui) => {
-				if (!ui.dataset.p) return;
+				if (!ui.dataset.path) return;
 				const form = ui.getSlot('form');
-				form.elements.path.value = ui.dataset.p;
-				const resource = wikiki.read(ui.dataset.p);
+				form.elements.path.value = ui.dataset.path;
+				const resource = wikiki.read(ui.dataset.path);
 				if (!resource) return;
 				form.elements.path.value = resource.path;
 				form.elements.kind.value = resource.kind;
@@ -291,9 +331,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/editor/apply"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/editor/apply"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 
@@ -312,9 +352,9 @@
 		</script>
 		<script
 			type="text/html"
-			data-p="/ui/apps/_/resources/item"
-			data-k="html"
-			data-s="g"
+			data-path="/ui/apps/_/resources/item"
+			data-kind="html"
+			data-scope="g"
 		>
 			<tr>
 				<th align="left"><code slot="path"></code></th>
@@ -328,14 +368,14 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/item/init"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/item/init"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 
 			exports.handleEvent = (ui) => {
-				const resource = wikiki.read(ui.dataset.p);
+				const resource = wikiki.read(ui.dataset.path);
 				ui.style.display = 'contents';
 				ui.getSlot('path').textContent = resource.path;
 				ui.getSlot('kind').textContent = resource.kind;
@@ -344,9 +384,9 @@
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/item/edit"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/item/edit"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 			const {create} = await require('/ui');
@@ -355,21 +395,21 @@
 				// FIXME: custom events isn't implemented yet...
 				const parent = ui.closest('wikiki-ui[src="/ui/apps/_/resources"]');
 				const elem = create('/ui/apps/_/resources/editor');
-				elem.dataset.p = ui.dataset.p;
+				elem.dataset.path = ui.dataset.path;
 				parent.getSlot('editor').replaceChildren(elem);
 				parent.getSlot('dialog').showModal();
 			};
 		</script>
 		<script
 			type="text/plain"
-			data-p="/ui/apps/_/resources/item/delete"
-			data-k="js"
-			data-s="g"
+			data-path="/ui/apps/_/resources/item/delete"
+			data-kind="js"
+			data-scope="g"
 		>
 			const wikiki = await require('/');
 
 			exports.handleEvent = async (ui) => {
-				if (await wikiki.delete(ui.dataset.p)) {
+				if (await wikiki.delete(ui.dataset.path)) {
 					ui.remove();
 				}
 			};

@@ -1,5 +1,3 @@
-// #region /
-
 interface WikikiExternalSource {
 	type: "external";
 	src: string;
@@ -46,11 +44,3 @@ interface WikikiListingOptions {
 	recursive?: boolean;
 	phantoms?: boolean;
 }
-
-// #endregion
-
-// #region /run
-
-type WikikiBuiltinRunner = (resource: WikikiResource) => Promise<unknown>;
-
-// #endregion

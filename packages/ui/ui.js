@@ -94,8 +94,8 @@ class WikikiUiElement extends HTMLElement {
 		if (!(instance instanceof Node)) {
 			throw new TypeError(
 				`Module at ${JSON.stringify(
-					source
-				)} is not a usable UI instance or component`
+					source,
+				)} is not a usable UI instance or component`,
 			);
 		}
 
@@ -107,7 +107,7 @@ class WikikiUiElement extends HTMLElement {
 			this,
 			">. Running init hook of",
 			JSON.stringify(hookPath),
-			"..."
+			"...",
 		);
 		await wikikiRunnerDispatch.runHook(hookPath, "init", this);
 		if (!this.shadowRoot) this.setAttribute("init", "");
@@ -174,7 +174,7 @@ function ui(element) {
 		}
 
 		console.warn(
-			"`ui()` was called from within a shadow DOM. Treading outside of it..."
+			"`ui()` was called from within a shadow DOM. Treading outside of it...",
 		);
 
 		parent = root.host.closest("wikiki-ui") ?? root.host;
@@ -203,14 +203,14 @@ async function uiEvent(event, hookPath, hookName = event.type, ...args) {
 		JSON.stringify(hookName),
 		"of",
 		JSON.stringify(hookPath),
-		"..."
+		"...",
 	);
 	await wikikiRunnerDispatch.runHook(
 		hookPath,
 		hookName,
 		element,
 		event,
-		...args
+		...args,
 	);
 }
 
@@ -223,7 +223,7 @@ async function uiEvent(event, hookPath, hookName = event.type, ...args) {
 async function uiSubmit(event, hookPath, hookName = event.type, ...args) {
 	if (!(event.target instanceof HTMLFormElement)) {
 		throw new TypeError(
-			"Cannot fetch the FormData for an event which does not target HTMLFormElement"
+			"Cannot fetch the FormData for an event which does not target HTMLFormElement",
 		);
 	}
 

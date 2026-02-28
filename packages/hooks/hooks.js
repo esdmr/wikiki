@@ -42,7 +42,7 @@ class WikikiLifeCycleHooks {
 					"Error while running a",
 					this.#eventName,
 					"lifecycle hook.",
-					error
+					error,
 				);
 			}
 		}
@@ -59,15 +59,15 @@ class WikikiLifeCycleHooks {
 const wikikiHooksBoot = new WikikiLifeCycleHooks(
 	wikiki,
 	wikikiRunnerDispatch,
-	'boot',
-	"/hooks/boot"
+	"boot",
+	"/hooks/boot",
 ).setup();
 
 const wikikiHooksBundle = new WikikiLifeCycleHooks(
 	wikiki,
 	wikikiRunnerDispatch,
-	'bundle',
-	"/hooks/bundle"
+	"bundle",
+	"/hooks/bundle",
 ).setup();
 
 wikikiUniversals.set("/hooks", {

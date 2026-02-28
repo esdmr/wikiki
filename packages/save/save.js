@@ -6,13 +6,12 @@ class WikikiSaver {
 			.replace(/.*\//, "")
 			.replace(/(?<!.html)$/, ".html");
 
-		const content =
-			"<!doctype html>\n" + document.documentElement.outerHTML;
+		const content = "<!doctype html>\n" + document.documentElement.outerHTML;
 		const url = URL.createObjectURL(
 			new File([content], fileName, {
 				endings: "native",
 				type: "text/html",
-			})
+			}),
 		);
 
 		const link = document.createElement("a");
