@@ -63,16 +63,8 @@ const wikikiHooksBoot = new WikikiLifeCycleHooks(
 	"/hooks/boot",
 ).setup();
 
-const wikikiHooksBundle = new WikikiLifeCycleHooks(
-	wikiki,
-	wikikiRunnerDispatch,
-	"bundle",
-	"/hooks/bundle",
-).setup();
-
 wikikiUniversals.set("/hooks", {
 	boot: wikikiHooksBoot,
-	bundle: wikikiHooksBundle,
 });
 
 //# sourceURL=wikiki:///hooks

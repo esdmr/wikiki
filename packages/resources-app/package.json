@@ -28,12 +28,6 @@
       "scope": "g"
     },
     {
-      "path": "/ui/resources/bundle",
-      "external": "./bundle.js",
-      "kind": "js",
-      "scope": "g"
-    },
-    {
       "path": "/ui/resources/clear",
       "external": "./clear.js",
       "kind": "js",

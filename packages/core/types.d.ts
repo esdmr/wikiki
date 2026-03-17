@@ -29,7 +29,6 @@ type WikikiEventListenerOptions = Pick<
 
 interface WikikiEventTypes {
 	boot: Event;
-	bundle: Event;
 
 	denormalized: WikikiResourceEvent;
 	abnormallyPreloaded: WikikiResourceEvent;

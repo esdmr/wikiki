@@ -165,7 +165,7 @@ class WikikiResource {
 			return;
 		}
 
-		// This applies to this script too... since `bundle.js` exists.
+		// This applies to this script too, since it will be bundled.
 		if (value.text.includes("</" + "script>")) {
 			throw new Error(
 				"Cannot set inline content to something which has the substring </" +
