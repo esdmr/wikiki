@@ -1,0 +1,23 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-hooks",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/hooks",
+      "external": "./hooks.js",
+      "kind": "js",
+      "scope": "u"
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-core": "workspace:*",
+    "@esdmr/wikiki-run": "workspace:*"
+  }
+}

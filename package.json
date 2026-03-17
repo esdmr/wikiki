@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.30.3"
+}

@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "name": "@esdmr/wikiki-packaging-tool",
+  "version": "0.0.0",
+  "type": "module",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jsdom": "^28.0.0",
+    "@types/node": "^24.10.14"
+  },
+  "dependencies": {
+    "dependency-graph": "^1.0.0",
+    "jsdom": "^28.1.0"
+  }
+}

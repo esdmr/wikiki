@@ -1,0 +1,23 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-ui",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/ui",
+      "external": "./ui.js",
+      "kind": "js",
+      "scope": "u"
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-core": "workspace:*",
+    "@esdmr/wikiki-run": "workspace:*"
+  }
+}

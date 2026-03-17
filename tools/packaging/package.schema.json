@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "allOf": [
+    {
+      "$ref": "https://www.schemastore.org/package.json"
+    },
+    {
+      "$ref": "#/definitions/package"
+    }
+  ],
+  "definitions": {
+    "package": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/resourceInit"
+          }
+        },
+        "title": {
+          "type": "string"
+        },
+        "base": {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/link"
+          }
+        },
+        "metas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/meta"
+          }
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/style"
+          }
+        },
+        "noscript": {
+          "type": "object",
+          "properties": {
+            "links": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/link"
+              }
+            },
+            "metas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/meta"
+              }
+            },
+            "styles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/style"
+              }
+            }
+          }
+        },
+        "html": {
+          "$ref": "#/definitions/html"
+        },
+        "body": {
+          "$ref": "#/definitions/body"
+        }
+      }
+    },
+    "resourceInit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "path": {
+          "type": "string"
+        },
+        "external": {
+          "type": "string"
+        },
+        "inline": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "externalSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "external"
+        },
+        "src": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "src"
+      ]
+    },
+    "inlineSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "inline"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/externalSource"
+        },
+        {
+          "$ref": "#/definitions/inlineSource"
+        }
+      ]
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "as": {
+          "type": "string"
+        },
+        "blocking": {
+          "type": "string"
+        },
+        "crossorigin": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "fetchpriority": {
+          "type": "string",
+          "enum": [
+            "high",
+            "low",
+            "auto"
+          ]
+        },
+        "href": {
+          "type": "string"
+        },
+        "hreflang": {
+          "type": "string"
+        },
+        "imagesizes": {
+          "type": "string"
+        },
+        "imagesrcset": {
+          "type": "string"
+        },
+        "integrity": {
+          "type": "string"
+        },
+        "media": {
+          "type": "string"
+        },
+        "referrerpolicy": {
+          "type": "string"
+        },
+        "rel": {
+          "type": "string"
+        },
+        "sizes": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "documentMeta": {
+      "type": "object",
+      "additionalItems": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "media": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "pragmaMeta": {
+      "type": "object",
+      "additionalItems": false,
+      "properties": {
+        "http-equiv": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "http-equiv"
+      ]
+    },
+    "meta": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/documentMeta"
+        },
+        {
+          "$ref": "#/definitions/pragmaMeta"
+        }
+      ]
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "blocking": {
+          "type": "string"
+        },
+        "media": {
+          "type": "string"
+        },
+        "nonce": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "external": {
+          "type": "string"
+        },
+        "inline": {
+          "type": "string"
+        }
+      }
+    },
+    "node": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/element"
+        },
+        {
+          "$ref": "#/definitions/comment"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "tagName": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "childNodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          }
+        }
+      },
+      "required": [
+        "tagName"
+      ]
+    },
+    "html": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "childNodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/node"
+          }
+        }
+      }
+    },
+    "comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "comment"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ]
+    }
+  }
+}

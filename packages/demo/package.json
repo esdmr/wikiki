@@ -1,0 +1,70 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-demo",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [],
+  "html": {
+    "attributes": {
+      "lang": "en"
+    }
+  },
+  "title": "Wikiki Demo",
+  "metas": [
+    {
+      "http-equiv": "X-UA-Compatible",
+      "content": "IE=edge"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    }
+  ],
+  "body": {
+    "childNodes": [
+      {
+        "tagName": "noscript",
+        "childNodes": [
+          {
+            "tagName": "h1",
+            "childNodes": [
+              "Wikiki"
+            ]
+          },
+          {
+            "tagName": "p",
+            "childNodes": [
+              "Wikiki is a JavaScript-based user wiki."
+            ]
+          },
+          {
+            "tagName": "p",
+            "childNodes": [
+              "Wikiki requires JavaScript to function. Please enable it and reload this page to continue."
+            ]
+          }
+        ]
+      },
+      {
+        "tagName": "wikiki-ui",
+        "attributes": {
+          "src": "/ui/app-launcher"
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*",
+    "@esdmr/wikiki-save": "workspace:*",
+    "@esdmr/wikiki-app-launcher": "workspace:*",
+    "@esdmr/wikiki-counter": "workspace:*",
+    "@esdmr/wikiki-resources": "workspace:*",
+    "@esdmr/wikiki-todo-list": "workspace:*"
+  }
+}
