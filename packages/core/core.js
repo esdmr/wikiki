@@ -620,6 +620,10 @@ class Wikiki extends WikikiTarget {
 			return false;
 		}
 
+		if (oldResource.scope === "u") {
+			wikikiUniversals.delete(oldResource.path);
+		}
+
 		oldResource.element.remove();
 		this.#resources.delete(path);
 
