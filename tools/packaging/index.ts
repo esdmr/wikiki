@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { Package, resolveRepo } from "./resolver.ts";
 
-const { window } = new JSDOM();
+const { window, reconfigure } = new JSDOM();
 const { document } = window;
 
 function createResource(
@@ -354,6 +354,32 @@ function createHead(
 	return head;
 }
 
+function createHtmlFromTemplate(
+	root: Package,
+	resources:
+		| Iterable<
+				{ pkg: Package; resource: WikikiResourceInit } | null | undefined
+		  >
+		| null
+		| undefined,
+) {
+	let text = "";
+
+	if (root.manifest.template.type === "external") {
+		text = readFileSync(new URL(root.manifest.template.src, root.path), "utf8");
+	} else {
+		text = root.manifest.template.text;
+	}
+
+	document.open();
+	document.write(text);
+	document.close();
+
+	document.head.append(createResources(resources));
+
+	return document.documentElement;
+}
+
 function createHtml(
 	root: Package,
 	resources:
@@ -363,6 +389,10 @@ function createHtml(
 		| null
 		| undefined,
 ) {
+	if (root.manifest.template) {
+		return createHtmlFromTemplate(root, resources);
+	}
+
 	const html = createNode({
 		tagName: "html",
 		attributes: root.manifest.html.attributes,

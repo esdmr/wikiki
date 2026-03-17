@@ -9,54 +9,9 @@
   },
   "license": "MIT",
   "resources": [],
-  "html": {
-    "attributes": {
-      "lang": "en"
-    }
-  },
-  "title": "Wikiki Demo",
-  "metas": [
-    {
-      "http-equiv": "X-UA-Compatible",
-      "content": "IE=edge"
-    },
-    {
-      "name": "viewport",
-      "content": "width=device-width, initial-scale=1"
-    }
-  ],
-  "body": {
-    "childNodes": [
-      {
-        "tagName": "noscript",
-        "childNodes": [
-          {
-            "tagName": "h1",
-            "childNodes": [
-              "Wikiki"
-            ]
-          },
-          {
-            "tagName": "p",
-            "childNodes": [
-              "Wikiki is a JavaScript-based user wiki."
-            ]
-          },
-          {
-            "tagName": "p",
-            "childNodes": [
-              "Wikiki requires JavaScript to function. Please enable it and reload this page to continue."
-            ]
-          }
-        ]
-      },
-      {
-        "tagName": "wikiki-ui",
-        "attributes": {
-          "src": "/ui/app-launcher"
-        }
-      }
-    ]
+  "template": {
+    "type": "external",
+    "src": "./index.html"
   },
   "dependencies": {
     "@esdmr/wikiki-run-js": "workspace:*",

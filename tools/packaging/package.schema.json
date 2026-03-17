@@ -18,6 +18,9 @@
             "$ref": "#/definitions/resourceInit"
           }
         },
+        "template": {
+          "$ref": "#/definitions/source"
+        },
         "title": {
           "type": "string"
         },
