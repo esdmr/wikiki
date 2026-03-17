@@ -3,7 +3,7 @@
     "checkJs": true,
     "noEmit": true,
     "target": "ESNext",
-    "module": "None",
+    "module": "preserve",
     "strict": true,
     "incremental": true,
     "exactOptionalPropertyTypes": true,
@@ -15,5 +15,9 @@
     "useDefineForClassFields": true,
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": true
-  }
+  },
+  "exclude": [
+    "**/node_modules",
+    "tools"
+  ]
 }

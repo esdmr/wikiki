@@ -1,0 +1,49 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-app-launcher",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/ui/app-launcher",
+      "external": "./index.html",
+      "kind": "html",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/app-launcher/init",
+      "external": "./init.js",
+      "kind": "js",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/app-launcher/open",
+      "external": "./open.js",
+      "kind": "js",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/app-launcher/close",
+      "external": "./close.js",
+      "kind": "js",
+      "scope": "g"
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-core": "workspace:*",
+    "@esdmr/wikiki-ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*"
+  },
+  "devDependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*"
+  }
+}

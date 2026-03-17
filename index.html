@@ -60,378 +60,187 @@
 			data-scope="u"
 		></script>
 		<script
+			src="packages/app-launcher/index.html"
 			type="text/html"
-			data-path="/ui/apps"
+			data-path="/ui/app-launcher"
 			data-kind="html"
 			data-scope="g"
-		>
-			<main slot="menu">
-				<h1>Apps</h1>
-				<form onsubmit="uiSubmit(event, 'open')">
-					<button name="page" value="clicker">Clicker</button>,
-					<button name="page" value="todo-list">To-do List</button>,
-					<button name="page" value="resources">Resources</button>.
-				</form>
-			</main>
-			<nav slot="back" hidden>
-				<form onsubmit="uiSubmit(event, 'close')">
-					<button>Back</button>
-				</form>
-			</nav>
-			<main slot="content" hidden></main>
-		</script>
+		></script>
 		<script
+			src="packages/app-launcher/init.js"
 			type="text/plain"
-			data-path="/ui/apps/open"
+			data-path="/ui/app-launcher/init"
 			data-kind="js"
 			data-scope="g"
-		>
-			const {create} = await require('/ui');
-
-			exports.handleEvent = (ui, event, data) => {
-				const target = data.get('page');
-				ui.getSlot('menu').hidden = true;
-				ui.getSlot('back').hidden = false;
-				ui.getSlot('content').hidden = false;
-				ui.getSlot('content').replaceChildren(create('/ui/apps/_/' + target));
-			};
-		</script>
+		></script>
 		<script
+			src="packages/app-launcher/open.js"
 			type="text/plain"
-			data-path="/ui/apps/close"
+			data-path="/ui/app-launcher/open"
 			data-kind="js"
 			data-scope="g"
-		>
-			exports.handleEvent = (ui) => {
-				ui.getSlot('menu').hidden = false;
-				ui.getSlot('back').hidden = true;
-				ui.getSlot('content').hidden = true;
-				ui.getSlot('content').replaceChildren();
-			};
-		</script>
+		></script>
 		<script
+			src="packages/app-launcher/close.js"
+			type="text/plain"
+			data-path="/ui/app-launcher/close"
+			data-kind="js"
+			data-scope="g"
+		></script>
+		<script
+			src="packages/counter-app/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/clicker"
+			data-path="/ui/clicker"
 			data-kind="html"
 			data-scope="g"
-		>
-			<h1>Counter</h1>
-			<p>You've cliked the button <span slot="times">0</span> times.</p>
-			<button onclick="uiEvent(event, 'increment')">increment</button>
-		</script>
+		></script>
 		<script
+			src="packages/counter-app/increment.js"
 			type="text/plain"
-			data-path="/ui/apps/_/clicker/increment"
+			data-path="/ui/clicker/increment"
 			data-kind="js"
 			data-scope="g"
-		>
-			exports.handleEvent = (ui) => {
-				ui.getSlot('times').textContent++;
-			};
-		</script>
+		></script>
 		<script
+			src="packages/counter-app/.manifest.json"
+			type="text/plain"
+			data-path="/ui/clicker/.manifest"
+			data-kind="json"
+			data-scope=""
+		></script>
+		<script
+			src="packages/todo-list-app/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/todo-list"
+			data-path="/ui/todo-list"
 			data-kind="html"
 			data-scope="g"
-		>
-			<h1>List</h1>
-			<ul slot="list"></ul>
-			<form onsubmit="uiSubmit(event, 'add')">
-				<label>
-					New item:
-					<input type="text" name="content" required />
-				</label>
-				<button>Add to list</button>
-			</form>
-			<p>
-				Note: This whole thing is inaccessible. <code>ul-li</code> and custom
-				elements do not mix and match. Well, unless you use a non-autonomous
-				custom element, but that is not happening in <code>/ui</code>.
-			</p>
-		</script>
+		></script>
 		<script
+			src="packages/todo-list-app/add.js"
 			type="text/plain"
-			data-path="/ui/apps/_/todo-list/add"
+			data-path="/ui/todo-list/add"
 			data-kind="js"
 			data-scope="g"
-		>
-			const {create} = await require('/ui');
-
-			exports.handleEvent = (ui, event, data) => {
-				const element = create('/ui/apps/_/todo-list/item');
-				element.dataset.content = data.get('content');
-				ui.getSlot('list').append(element);
-			};
-		</script>
+		></script>
 		<script
+			src="packages/todo-list-app/item/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/todo-list/item"
+			data-path="/ui/todo-list/item"
 			data-kind="html"
 			data-scope="g"
-		>
-			<li>
-				<span slot="content"></span>
-				<form onsubmit="uiSubmit(event, 'delete')">
-					<button>Delete</button>
-				</form>
-			</li>
-		</script>
+		></script>
 		<script
+			src="packages/todo-list-app/item/init.js"
 			type="text/plain"
-			data-path="/ui/apps/_/todo-list/item/init"
+			data-path="/ui/todo-list/item/init"
 			data-kind="js"
 			data-scope="g"
-		>
-			exports.handleEvent = (ui) => {
-				ui.getSlot('content').textContent = ui.dataset.content;
-				delete ui.dataset.content;
-			};
-		</script>
+		></script>
 		<script
+			src="packages/todo-list-app/item/delete.js"
 			type="text/plain"
-			data-path="/ui/apps/_/todo-list/item/delete"
+			data-path="/ui/todo-list/item/delete"
 			data-kind="js"
 			data-scope="g"
-		>
-			exports.handleEvent = (ui) => {
-				ui.remove();
-			};
-		</script>
+		></script>
 		<script
+			src="packages/todo-list-app/.manifest.json"
+			type="text/plain"
+			data-path="/ui/todo-list/.manifest"
+			data-kind="json"
+			data-scope=""
+		></script>
+		<script
+			src="packages/resources-app/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/resources"
+			data-path="/ui/resources"
 			data-kind="html"
 			data-scope="g"
-		>
-			<h1>Resources</h1>
-			<button onclick="uiEvent(event, 'bundle')">Bundle</button>
-			<button onclick="uiEvent(event, 'init')">Refresh</button>
-			<button onclick="uiEvent(event, 'new')">New</button>
-			<table>
-				<thead>
-					<tr>
-						<th align="left">Path</th>
-						<th>Kind</th>
-						<th>Scope</th>
-						<th>Action</th>
-					</tr>
-				</thead>
-				<tbody slot="list"></tbody>
-			</table>
-			<dialog slot="dialog" onclose="uiEvent(event, 'clear')">
-				<form method="dialog"><button>Close</button></form>
-				<div slot="editor"></div>
-			</dialog>
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/init.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/init"
+			data-path="/ui/resources/init"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-			const {create} = await require('/ui');
-
-			exports.handleEvent = async (ui) => {
-				const items = wikiki.list('/', {recursive: true});
-				ui.getSlot('list').replaceChildren(
-					...Array.from(items, i => {
-						const elem = create('/ui/apps/_/resources/item');
-						elem.dataset.path = i;
-						return elem;
-					})
-				);
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/bundle.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/bundle"
+			data-path="/ui/resources/bundle"
 			data-kind="js"
 			data-scope="g"
-		>
-			const bundler = await require('/bundle');
-
-			exports.handleEvent = async (ui, event) => {
-				const {currentTarget} = event;
-				currentTarget.disabled = true;
-				currentTarget.textContent = 'Bundling';
-				await bundler.bundle();
-				currentTarget.disabled = false;
-				currentTarget.textContent = 'Bundled';
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/new.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/new"
+			data-path="/ui/resources/new"
 			data-kind="js"
 			data-scope="g"
-		>
-			const {create} = await require('/ui');
-
-			exports.handleEvent = async (ui, event) => {
-				ui.getSlot('editor').replaceChildren(create('/ui/apps/_/resources/editor'));
-				ui.getSlot('dialog').showModal();
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/clear.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/clear"
+			data-path="/ui/resources/clear"
 			data-kind="js"
 			data-scope="g"
-		>
-			exports.handleEvent = async (ui, event) => {
-				ui.getSlot('editor').replaceChildren();
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/editor/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/resources/editor"
+			data-path="/ui/resources/editor"
 			data-kind="html"
 			data-scope="g"
-		>
-			<form method="dialog" onsubmit="uiEvent(event, 'apply')" slot="form">
-				<h2 slot="heading">Editor</h2>
-				<div>
-					<label>Path <input name="path" required /></label>
-				</div>
-				<div>
-					<label>Kind <input name="kind" /></label>
-				</div>
-				<div>
-					<label>
-						Scope
-						<select name="scope">
-							<option value="u">Universal</option>
-							<option value="g" selected>Global</option>
-							<option value="l">Local (Not Implemented)</option>
-							<option value="i">Isolated (Not Implemented)</option>
-							<option value="">Static</option>
-						</select>
-					</label>
-				</div>
-				<div>
-					<label>
-						<input type="checkbox" name="external" />
-						External
-					</label>
-				</div>
-				<div>
-					<label>
-						Content<br />
-						<textarea rows="24" cols="80" name="content"></textarea>
-					</label>
-				</div>
-				<button>Apply</button>
-			</form>
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/editor/init.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/editor/init"
+			data-path="/ui/resources/editor/init"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-
-			exports.handleEvent = (ui) => {
-				if (!ui.dataset.path) return;
-				const form = ui.getSlot('form');
-				form.elements.path.value = ui.dataset.path;
-				const resource = wikiki.read(ui.dataset.path);
-				if (!resource) return;
-				form.elements.path.value = resource.path;
-				form.elements.kind.value = resource.kind;
-				form.elements.scope.value = resource.scope;
-				const {source} = resource;
-				form.elements.external.checked = source.type === 'external';
-				form.elements.content.value = source.type === 'external' ? source.src : source.text;
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/editor/apply.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/editor/apply"
+			data-path="/ui/resources/editor/apply"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-
-			exports.handleEvent = async (ui, event) => {
-				const data = new FormData(event.target, event.submitter);
-				const resource = new wikiki.Resource({
-					path: data.get('path'),
-					kind: data.get('kind'),
-					scope: data.get('scope'),
-					source: data.get('external')
-						? {type: 'external', src: data.get('content')}
-						: {type: 'inline', text: data.get('content')}
-				});
-				await wikiki.write(resource);
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/item/index.html"
 			type="text/html"
-			data-path="/ui/apps/_/resources/item"
+			data-path="/ui/resources/item"
 			data-kind="html"
 			data-scope="g"
-		>
-			<tr>
-				<th align="left"><code slot="path"></code></th>
-				<th><code slot="kind"></code></th>
-				<th><code slot="scope"></code></th>
-				<th>
-					<button onclick="uiEvent(event, 'edit')">Edit</button>
-					<button onclick="uiEvent(event, 'delete')">Delete</button>
-				</th>
-			</tr>
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/item/init.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/item/init"
+			data-path="/ui/resources/item/init"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-
-			exports.handleEvent = (ui) => {
-				const resource = wikiki.read(ui.dataset.path);
-				ui.style.display = 'contents';
-				ui.getSlot('path').textContent = resource.path;
-				ui.getSlot('kind').textContent = resource.kind;
-				ui.getSlot('scope').textContent = resource.scope;
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/item/edit.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/item/edit"
+			data-path="/ui/resources/item/edit"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-			const {create} = await require('/ui');
-
-			exports.handleEvent = (ui) => {
-				// FIXME: custom events isn't implemented yet...
-				const parent = ui.closest('wikiki-ui[src="/ui/apps/_/resources"]');
-				const elem = create('/ui/apps/_/resources/editor');
-				elem.dataset.path = ui.dataset.path;
-				parent.getSlot('editor').replaceChildren(elem);
-				parent.getSlot('dialog').showModal();
-			};
-		</script>
+		></script>
 		<script
+			src="packages/resources-app/item/delete.js"
 			type="text/plain"
-			data-path="/ui/apps/_/resources/item/delete"
+			data-path="/ui/resources/item/delete"
 			data-kind="js"
 			data-scope="g"
-		>
-			const wikiki = await require('/');
-
-			exports.handleEvent = async (ui) => {
-				if (await wikiki.delete(ui.dataset.path)) {
-					ui.remove();
-				}
-			};
-		</script>
+		></script>
+		<script
+			src="packages/resources-app/.manifest.json"
+			type="text/plain"
+			data-path="/ui/resources/.manifest"
+			data-kind="json"
+			data-scope=""
+		></script>
 	</head>
 	<body>
 		<noscript>
@@ -442,6 +251,6 @@
 				page to continue.
 			</p>
 		</noscript>
-		<wikiki-ui src="/ui/apps"></wikiki-ui>
+		<wikiki-ui src="/ui/app-launcher"></wikiki-ui>
 	</body>
 </html>

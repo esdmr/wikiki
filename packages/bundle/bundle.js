@@ -36,11 +36,11 @@ class WikikiBundler {
 					if (!resource || resource.source.type === "inline") continue;
 					let text = await resource.text();
 
-					if (resource.kind === "js" && !text.includes("use strict")) {
+					if (resource.scope === "u" && !text.includes("use strict")) {
 						text = '"use strict";\n' + text;
 					}
 
-					if (resource.kind === "js" && !text.includes("sourceURL=wikiki://")) {
+					if (resource.scope === "u" && !text.includes("sourceURL=wikiki://")) {
 						text += `\n//# sourceURL=wikiki://${encodeURI(resource.path)}`;
 					}
 

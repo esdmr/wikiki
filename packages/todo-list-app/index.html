@@ -1,0 +1,14 @@
+<h1>List</h1>
+<ul slot="list"></ul>
+<form onsubmit="uiSubmit(event, 'add')">
+	<label>
+		New item:
+		<input type="text" name="content" required />
+	</label>
+	<button>Add to list</button>
+</form>
+<p>
+	Note: This whole thing is inaccessible. <code>ul-li</code> and custom elements
+	do not mix and match. Well, unless you use a non-autonomous custom element,
+	but that is not happening in <code>/ui</code>.
+</p>

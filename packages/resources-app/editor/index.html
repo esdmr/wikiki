@@ -1,0 +1,34 @@
+<form method="dialog" onsubmit="uiEvent(event, 'apply')" slot="form">
+	<h2 slot="heading">Editor</h2>
+	<div>
+		<label>Path <input name="path" required /></label>
+	</div>
+	<div>
+		<label>Kind <input name="kind" /></label>
+	</div>
+	<div>
+		<label>
+			Scope
+			<select name="scope">
+				<option value="u">Universal</option>
+				<option value="g" selected>Global</option>
+				<option value="l">Local (Not Implemented)</option>
+				<option value="i">Isolated (Not Implemented)</option>
+				<option value="">Static</option>
+			</select>
+		</label>
+	</div>
+	<div>
+		<label>
+			<input type="checkbox" name="external" />
+			External
+		</label>
+	</div>
+	<div>
+		<label>
+			Content<br />
+			<textarea rows="24" cols="80" name="content"></textarea>
+		</label>
+	</div>
+	<button>Apply</button>
+</form>

@@ -1,0 +1,10 @@
+<main slot="menu">
+	<h1>Apps</h1>
+	<form onsubmit="uiSubmit(event, 'open')" slot="list"></form>
+</main>
+<nav slot="back" hidden>
+	<form onsubmit="uiSubmit(event, 'close')">
+		<button>Back</button>
+	</form>
+</nav>
+<main slot="content" hidden></main>

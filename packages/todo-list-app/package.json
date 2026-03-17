@@ -1,0 +1,60 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-todo-list",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/ui/todo-list",
+      "external": "./index.html",
+      "kind": "html",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/todo-list/add",
+      "external": "./add.js",
+      "kind": "js",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/todo-list/item",
+      "external": "./item/index.html",
+      "kind": "html",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/todo-list/item/init",
+      "external": "./item/init.js",
+      "kind": "js",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/todo-list/item/delete",
+      "external": "./item/delete.js",
+      "kind": "js",
+      "scope": "g"
+    },
+    {
+      "path": "/ui/todo-list/.manifest",
+      "external": "./.manifest.json",
+      "kind": "json",
+      "scope": ""
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*"
+  },
+  "devDependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*"
+  }
+}
