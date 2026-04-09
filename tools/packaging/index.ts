@@ -24,7 +24,6 @@ interface WikikiResourceInit {
 	element?: HTMLScriptElement;
 	path?: string;
 	kind?: string;
-	scope?: string;
 	source?: WikikiSource;
 	external?: string;
 	inline?: string;
@@ -39,9 +38,8 @@ function createResource(
 	const element = document.createElement("script");
 	element.dataset.path = init.resource.path ?? "";
 	element.dataset.kind = init.resource.kind ?? "";
-	element.dataset.scope = init.resource.scope ?? "";
 
-	if (init.resource.scope !== "u") {
+	if (init.resource.kind !== "ujs") {
 		element.type = "application/octet-stream";
 	}
 
@@ -63,11 +61,11 @@ function createResource(
 		text = source.text;
 	}
 
-	if (init.resource.scope === "u" && !text.includes("use strict")) {
+	if (init.resource.kind === "ujs" && !text.includes("use strict")) {
 		text = '"use strict";\n' + text;
 	}
 
-	if (init.resource.scope === "u" && !text.includes("sourceURL=wikiki://")) {
+	if (init.resource.kind === "ujs" && !text.includes("sourceURL=wikiki://")) {
 		text += `\n//# sourceURL=wikiki://${encodeURI(init.resource.path ?? "")}`;
 	}
 

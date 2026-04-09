@@ -24,28 +24,18 @@ class WikikiRunnerDispatch {
 			resource = resolved;
 		}
 
-		switch (resource.scope) {
-			case "u":
-				return wikikiUniversals.get(resource.path);
-
-			case "g":
-				if (this.#apis.has(resource)) return this.#apis.get(resource);
-				const api = this.runHook(
-					new WikikiPath("/run").child(resource.kind),
-					"run",
-					resource,
-				);
-				this.#apis.set(resource, api);
-				return api;
-
-			case "":
-				return;
-
-			default:
-				throw new Error(
-					`Unknown scope ${JSON.stringify(resource.scope)} for resource ${JSON.stringify(resource.path)}`,
-				);
+		if (resource.kind === "ujs") {
+			return wikikiUniversals.get(resource.path);
 		}
+
+		if (this.#apis.has(resource)) return this.#apis.get(resource);
+		const api = this.runHook(
+			new WikikiPath("/run").child(resource.kind),
+			"run",
+			resource,
+		);
+		this.#apis.set(resource, api);
+		return api;
 	}
 
 	/**

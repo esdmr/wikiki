@@ -15,9 +15,6 @@ exports.handleEvent = (ui) => {
 	const kind = /** @type {HTMLInputElement} */ (
 		form.elements.namedItem("kind")
 	);
-	const scope = /** @type {HTMLSelectElement} */ (
-		form.elements.namedItem("scope")
-	);
 	const content = /** @type {HTMLTextAreaElement} */ (
 		form.elements.namedItem("content")
 	);
@@ -27,6 +24,5 @@ exports.handleEvent = (ui) => {
 	if (!resource) return;
 	path.value = resource.path;
 	kind.value = resource.kind;
-	scope.value = resource.scope;
 	content.value = resource.content;
 };

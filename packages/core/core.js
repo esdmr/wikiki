@@ -195,21 +195,15 @@ class WikikiResource {
 		return this.#kind;
 	}
 
-	/** @readonly */ #scope;
-
-	get scope() {
-		return this.#scope;
-	}
-
 	/** @readonly */ #initialType;
 
 	get abnormallyPreloaded() {
-		return SPECIAL_TYPES.has(this.#initialType) && this.#scope !== "u";
+		return SPECIAL_TYPES.has(this.#initialType) && this.#kind !== "ujs";
 	}
 
 	get abnormallyMissing() {
 		return (
-			this.#scope === "u" && !JAVASCRIPT_MEDIA_TYPES.has(this.#initialType)
+			this.#kind === "ujs" && !JAVASCRIPT_MEDIA_TYPES.has(this.#initialType)
 		);
 	}
 
@@ -229,11 +223,7 @@ class WikikiResource {
 		this.#kind = kind ?? "";
 		element.dataset.kind = kind;
 
-		const scope = options.scope ?? element.dataset.scope;
-		this.#scope = scope ?? "";
-		element.dataset.scope = scope;
-
-		if (scope === "u") {
+		if (kind === "ujs") {
 			element.removeAttribute("type");
 		} else {
 			element.type = "application/octet-stream";
@@ -286,7 +276,7 @@ class Wikiki extends EventTarget {
 			console.warn(
 				"Resource <",
 				resource,
-				"> was marked with a special media type, but it is not in the universal scope. Something weird is going on. Proceed with caution.",
+				"> is marked with a special media type, but it is not a ujs. Something weird is going on. Proceed with caution.",
 			);
 			this.dispatchEvent(
 				new WikikiResourceEvent("abnormallyPreloaded", resource),
@@ -297,7 +287,7 @@ class Wikiki extends EventTarget {
 			console.warn(
 				"Resource <",
 				resource,
-				"> was in the universal scope, but it is not marked with a JavaScript media type. This will probably break something!",
+				"> is a ujs, but it is not marked with a JavaScript media type. This will probably break something!",
 			);
 			this.dispatchEvent(
 				new WikikiResourceEvent("abnormallyMissing", resource),
@@ -309,8 +299,8 @@ class Wikiki extends EventTarget {
 				"Resource <",
 				resource,
 				"> has a denormalized path.",
-				resource.scope === "u"
-					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
+				resource.kind === "ujs"
+					? "Trying to ignore it, but it is a ujs. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
 			this.dispatchEvent(new WikikiResourceEvent("denormalized", resource));
@@ -326,8 +316,8 @@ class Wikiki extends EventTarget {
 				"> has the same path as resource <",
 				oldResource,
 				">.",
-				resource.scope === "u"
-					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
+				resource.kind === "ujs"
+					? "Trying to ignore it, but it is a ujs. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
 			this.dispatchEvent(
@@ -494,7 +484,7 @@ class Wikiki extends EventTarget {
 			return false;
 		}
 
-		if (oldResource.scope === "u") {
+		if (oldResource.kind === "ujs") {
 			wikikiUniversals.delete(oldResource.path);
 		}
 

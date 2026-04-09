@@ -2,7 +2,6 @@ interface WikikiResourceInit {
 	element?: HTMLScriptElement;
 	path?: string;
 	kind?: string;
-	scope?: string;
 	content?: string;
 }
 

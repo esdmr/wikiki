@@ -12,8 +12,7 @@
     {
       "path": "/run",
       "external": "./run.js",
-      "kind": "js",
-      "scope": "u"
+      "kind": "ujs"
     }
   ],
   "dependencies": {

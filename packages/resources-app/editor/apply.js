@@ -14,7 +14,6 @@ exports.handleEvent = (ui, event) => {
 	const resource = new wikiki.Resource({
 		path: String(data.get("path")),
 		kind: String(data.get("kind")),
-		scope: String(data.get("scope")),
 		content: String(data.get("content")),
 	});
 	wikiki.write(resource);

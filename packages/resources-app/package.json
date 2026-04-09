@@ -12,74 +12,62 @@
     {
       "path": "/ui/resources",
       "external": "./index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/resources/init",
       "external": "./init.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/new",
       "external": "./new.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/clear",
       "external": "./clear.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/editor",
       "external": "./editor/index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/resources/editor/init",
       "external": "./editor/init.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/editor/apply",
       "external": "./editor/apply.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/item",
       "external": "./item/index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/resources/item/init",
       "external": "./item/init.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/item/edit",
       "external": "./item/edit.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/item/delete",
       "external": "./item/delete.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/resources/.manifest",
       "external": "./.manifest.json",
-      "kind": "json",
-      "scope": ""
+      "kind": "json"
     }
   ],
   "dependencies": {

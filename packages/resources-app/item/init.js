@@ -12,5 +12,4 @@ exports.handleEvent = (ui) => {
 	ui.style.display = "contents";
 	ui.getSlot("path").textContent = resource.path;
 	ui.getSlot("kind").textContent = resource.kind;
-	ui.getSlot("scope").textContent = resource.scope;
 };

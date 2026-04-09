@@ -12,38 +12,32 @@
     {
       "path": "/ui/todo-list",
       "external": "./index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/todo-list/add",
       "external": "./add.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/todo-list/item",
       "external": "./item/index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/todo-list/item/init",
       "external": "./item/init.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/todo-list/item/delete",
       "external": "./item/delete.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/todo-list/.manifest",
       "external": "./.manifest.json",
-      "kind": "json",
-      "scope": ""
+      "kind": "json"
     }
   ],
   "dependencies": {

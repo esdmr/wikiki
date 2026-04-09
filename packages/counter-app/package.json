@@ -12,20 +12,17 @@
     {
       "path": "/ui/counter",
       "external": "./index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/counter/increment",
       "external": "./increment.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/counter/.manifest",
       "external": "./.manifest.json",
-      "kind": "json",
-      "scope": ""
+      "kind": "json"
     }
   ],
   "dependencies": {

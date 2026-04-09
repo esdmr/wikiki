@@ -12,26 +12,22 @@
     {
       "path": "/ui/app-launcher",
       "external": "./index.html",
-      "kind": "html",
-      "scope": "g"
+      "kind": "html"
     },
     {
       "path": "/ui/app-launcher/init",
       "external": "./init.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/app-launcher/open",
       "external": "./open.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     },
     {
       "path": "/ui/app-launcher/close",
       "external": "./close.js",
-      "kind": "js",
-      "scope": "g"
+      "kind": "js"
     }
   ],
   "dependencies": {

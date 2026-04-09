@@ -12,8 +12,7 @@
     {
       "path": "/ui",
       "external": "./ui.js",
-      "kind": "js",
-      "scope": "u"
+      "kind": "ujs"
     }
   ],
   "dependencies": {
