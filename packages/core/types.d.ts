@@ -1,23 +1,9 @@
-interface WikikiExternalSource {
-	type: "external";
-	src: string;
-}
-
-interface WikikiInlineSource {
-	type: "inline";
-	text: string;
-}
-
-type WikikiSource = WikikiExternalSource | WikikiInlineSource;
-
 interface WikikiResourceInit {
 	element?: HTMLScriptElement;
 	path?: string;
 	kind?: string;
 	scope?: string;
-	source?: WikikiSource;
-	external?: string;
-	inline?: string;
+	content?: string;
 }
 
 type WikikiEventHandler<T extends Event> = (event: T) => void | Promise<void>;

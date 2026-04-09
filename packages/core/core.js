@@ -147,26 +147,19 @@ class WikikiResource {
 		return this.#element;
 	}
 
-	/** @type {WikikiSource} */
-	get source() {
-		return this.#element.src
-			? { type: "external", src: this.#element.src }
-			: { type: "inline", text: this.#element.text };
-	}
-
-	set source(value) {
-		if (value.type === "external") {
-			if (!value.src) {
-				throw new Error("Cannot set external source to an empty string");
-			}
-
-			this.#element.src = value.src;
-			this.#element.text = "";
-			return;
+	get content() {
+		if (this.#element.src) {
+			throw new Error(
+				"Cannot fetch the content of a resource with the src attribute",
+			);
 		}
 
+		return this.#element.text;
+	}
+
+	set content(value) {
 		// This applies to this script too, since it will be bundled.
-		if (value.text.includes("</" + "script>")) {
+		if (value.includes("</" + "script>")) {
 			throw new Error(
 				"Cannot set inline content to something which has the substring </" +
 					"script>",
@@ -174,7 +167,7 @@ class WikikiResource {
 		}
 
 		this.#element.removeAttribute("src");
-		this.#element.text = value.text;
+		this.#element.text = value;
 	}
 
 	/** @readonly */ #path;
@@ -246,35 +239,27 @@ class WikikiResource {
 			element.type = "application/octet-stream";
 		}
 
-		if (options.source) {
-			this.source = options.source;
-		} else if (options.external) {
-			this.source = { type: "external", src: options.external };
-		} else if (options.inline) {
-			this.source = { type: "inline", text: options.inline };
+		if (options.content) {
+			this.content = options.content;
 		}
 	}
 
+	/** @deprecated Use {@link WikikiResource.content} directly. */
 	async fetch() {
-		if (!this.#element.src) {
-			return new Response(this.#element.text);
-		}
-
-		console.debug("Fetching resource <", this, ">...");
-
-		const response = await fetch(this.#element.src, {
-			mode: "same-origin",
-		});
-
-		return response;
+		return new Response(this.content);
 	}
 
+	/**
+	 * @deprecated Since WikikiResource is now disallowing external resources,
+	 * the content of a resource is always textual.
+	 */
 	async bytes() {
 		const response = await this.fetch();
 		const result = await response.bytes();
 		return result;
 	}
 
+	/** @deprecated Use {@link WikikiResource.content} directly. */
 	async text() {
 		const response = await this.fetch();
 		const result = await response.text();
