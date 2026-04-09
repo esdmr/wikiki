@@ -243,28 +243,6 @@ class WikikiResource {
 			this.content = options.content;
 		}
 	}
-
-	/** @deprecated Use {@link WikikiResource.content} directly. */
-	async fetch() {
-		return new Response(this.content);
-	}
-
-	/**
-	 * @deprecated Since WikikiResource is now disallowing external resources,
-	 * the content of a resource is always textual.
-	 */
-	async bytes() {
-		const response = await this.fetch();
-		const result = await response.bytes();
-		return result;
-	}
-
-	/** @deprecated Use {@link WikikiResource.content} directly. */
-	async text() {
-		const response = await this.fetch();
-		const result = await response.text();
-		return result;
-	}
 }
 
 class WikikiResourceEvent extends Event {

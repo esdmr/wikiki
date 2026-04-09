@@ -5,7 +5,7 @@ const wikiki = await require("/");
 /**
  * @param {WikikiUiElement} ui
  */
-exports.init = async (ui) => {
+exports.init = (ui) => {
 	const paths = wikiki.list("/ui");
 	const list = ui.getSlot("list");
 
@@ -14,8 +14,7 @@ exports.init = async (ui) => {
 			const path = new wikiki.Path(i).child(".manifest");
 			const resource = wikiki.read(path);
 			if (!resource) continue;
-			const text = await resource.text();
-			const manifest = JSON.parse(text);
+			const manifest = JSON.parse(resource.content);
 			if (typeof manifest !== "object" || !manifest) continue;
 			const element = document.createElement("button");
 			element.name = "page";

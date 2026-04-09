@@ -3,16 +3,16 @@
 class WikikiCssRunner {
 	/** @type {WikikiBuiltinRunner} */
 	async run(resource) {
-		const text = await resource.text();
-
 		return {
+			get text() {
+				return resource.content;
+			},
 			create() {
 				const root = document.createElement("style");
-				root.textContent = text;
+				root.textContent = resource.content;
 				root.dataset.wikikiSource = resource.path;
 				return root;
 			},
-			text,
 		};
 	}
 }

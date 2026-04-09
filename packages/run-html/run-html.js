@@ -3,15 +3,15 @@
 class WikikiHtmlRunner {
 	/** @type {WikikiBuiltinRunner} */
 	async run(resource) {
-		const text = await resource.text();
-
 		return {
+			get text() {
+				return resource.content;
+			},
 			create() {
 				const wrapper = document.createElement("template");
-				wrapper.innerHTML = text.trim();
+				wrapper.innerHTML = resource.content.trim();
 				return wrapper.content;
 			},
-			text,
 		};
 	}
 }

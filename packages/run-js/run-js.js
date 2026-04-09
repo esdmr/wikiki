@@ -12,12 +12,11 @@ class WikikiJsRunner {
 
 	/** @type {WikikiBuiltinRunner} */
 	async run(resource) {
-		const text = await resource.text();
 		const fn = new AsyncFunction(
 			"require",
 			"exports",
 			"'use strict';\n" +
-				text +
+				resource.content +
 				`\n//# sourceURL=wikiki://${encodeURI(resource.path)}`,
 		);
 		Object.defineProperty(fn, "name", {
