@@ -12,7 +12,7 @@ const html = require('./index.html');
  * @param {WikikiUiElement} ui
  */
 exports.apply = (ui) => {
-	ui.replaceChildren(html.create());
+	ui.subinitialize(html);
 
 	const items = wikiki.list("/", { recursive: true });
 	ui.getSlot("list").replaceChildren(

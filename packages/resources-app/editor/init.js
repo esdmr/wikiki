@@ -11,7 +11,7 @@ const html = require('./index.html');
 exports.apply = (ui) => {
 	if (!ui.dataset.path) return;
 
-	ui.replaceChildren(html.create());
+	ui.subinitialize(html);
 
 	const form = /** @type {HTMLFormElement} */ (ui.getSlot("form"));
 	const path = /** @type {HTMLInputElement} */ (

@@ -74,6 +74,7 @@ class WikikiUiElement extends HTMLElement {
 		const path = this.getAttribute("src") ?? "";
 		const api = WikikiUiElement.wikikiRunnerDispatch.run(path);
 		this.subinitialize(/** @type {WikikiUiInstanceOrComponent} */ (api), path);
+		if (!this.shadowRoot) this.setAttribute("init", "");
 	}
 
 	/**
@@ -93,6 +94,7 @@ class WikikiUiElement extends HTMLElement {
 			instance = api(this);
 			shouldClone = false;
 			messageOnNullish = "";
+			if ("path" in api && typeof api.path === "string") path ||= api.path;
 		} else if (typeof api === "object" && api) {
 			if ("apply" in api && typeof api.apply === "function") {
 				this.replaceChildren();
@@ -104,6 +106,8 @@ class WikikiUiElement extends HTMLElement {
 				shouldClone = false;
 				messageOnNullish = "returned a nullish value from the create method";
 			}
+
+			if ("path" in api && typeof api.path === "string") path ||= api.path;
 		}
 
 		if (
@@ -135,8 +139,6 @@ class WikikiUiElement extends HTMLElement {
 				} ${messageOnNullish}. UI instances and creatable components may not instantiate into nullish values. If this is intentional, return an empty DocumentFragment instead.`,
 			);
 		}
-
-		if (!this.shadowRoot) this.setAttribute("init", "");
 	}
 
 	#uninitialize() {

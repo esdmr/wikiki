@@ -9,7 +9,7 @@ const html = require("./index.html");
  * @param {WikikiUiElement} ui
  */
 exports.apply = (ui) => {
-	ui.replaceChildren(html.create());
+	ui.subinitialize(html);
 
 	const paths = wikiki.list("/ui", { phantoms: true });
 	const list = ui.getSlot("list");
