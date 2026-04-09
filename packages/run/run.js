@@ -34,7 +34,7 @@ class WikikiRunnerDispatch {
 			"run",
 			resource,
 		);
-		this.#apis.set(resource, api);
+		if (api !== undefined) this.#apis.set(resource, api);
 		return api;
 	}
 
