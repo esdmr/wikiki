@@ -18,9 +18,6 @@ exports.handleEvent = (ui) => {
 	const scope = /** @type {HTMLSelectElement} */ (
 		form.elements.namedItem("scope")
 	);
-	const external = /** @type {HTMLInputElement} */ (
-		form.elements.namedItem("external")
-	);
 	const content = /** @type {HTMLTextAreaElement} */ (
 		form.elements.namedItem("content")
 	);
@@ -31,7 +28,5 @@ exports.handleEvent = (ui) => {
 	path.value = resource.path;
 	kind.value = resource.kind;
 	scope.value = resource.scope;
-	const { source } = resource;
-	external.checked = source.type === "external";
-	content.value = source.type === "external" ? source.src : source.text;
+	content.value = resource.content;
 };
