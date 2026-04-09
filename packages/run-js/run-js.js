@@ -39,6 +39,6 @@ class WikikiJsRunner {
 	}
 }
 
-wikikiUniversals.set("/run/js", new WikikiJsRunner(wikikiRunnerDispatch));
+wikikiUniversals.set("/run/js.ujs", new WikikiJsRunner(wikikiRunnerDispatch));
 
-//# sourceURL=wikiki:///run/js
+//# sourceURL=wikiki:///run/js.ujs

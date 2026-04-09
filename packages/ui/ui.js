@@ -71,44 +71,71 @@ class WikikiUiElement extends HTMLElement {
 
 	#initialize() {
 		if (this.hasAttribute("init") || this.shadowRoot) return;
-		const source = this.getAttribute("src") ?? "";
-		const api = WikikiUiElement.wikikiRunnerDispatch.run(source);
-		/** @type {Node} */
-		let instance;
-		let shouldClone;
+		const path = this.getAttribute("src") ?? "";
+		const api = WikikiUiElement.wikikiRunnerDispatch.run(path);
+		this.subinitialize(/** @type {WikikiUiInstanceOrComponent} */ (api), path);
+	}
 
-		if (
-			typeof api === "object" &&
-			api &&
-			"create" in api &&
-			typeof api.create === "function"
-		) {
-			instance = api.create();
+	/**
+	 * @param {WikikiUiInstanceOrComponent} api
+	 * @param {string | WikikiPath} [path]
+	 */
+	subinitialize(api, path) {
+		if (this.hasAttribute("init") || this.shadowRoot) return;
+
+		/** @type {unknown} */
+		let instance = api;
+		let messageOnNullish = "has a nullish export";
+		let shouldClone = true;
+
+		if (typeof api === "function") {
+			this.replaceChildren();
+			instance = api(this);
 			shouldClone = false;
-		} else {
-			instance = /** @type {Node} */ (api);
-			shouldClone = true;
+			messageOnNullish = "";
+		} else if (typeof api === "object" && api) {
+			if ("apply" in api && typeof api.apply === "function") {
+				this.replaceChildren();
+				instance = api.apply(this);
+				shouldClone = false;
+				messageOnNullish = "";
+			} else if ("create" in api && typeof api.create === "function") {
+				instance = api.create();
+				shouldClone = false;
+				messageOnNullish = "returned a nullish value from the create method";
+			}
 		}
 
-		if (!(instance instanceof Node)) {
+		if (
+			!(instance instanceof Node) &&
+			instance !== undefined &&
+			instance !== null
+		) {
 			throw new TypeError(
-				`Module at ${JSON.stringify(
-					source,
-				)} is not a usable UI instance or component`,
+				`Module at ${
+					path
+						? JSON.stringify(new WikikiUiElement.wikiki.Path(path).toString())
+						: "unknown path"
+				} is not a usable UI instance or component`,
 			);
 		}
 
-		if (shouldClone) instance = document.importNode(instance, true);
-		this.replaceChildren(instance);
-		const hookPath = new WikikiPath(source).child("init").toString();
-		console.debug(
-			"Initialized <",
-			this,
-			">. Running init hook of",
-			JSON.stringify(hookPath),
-			"...",
-		);
-		wikikiRunnerDispatch.runHook(hookPath, "init", this);
+		if (instance) {
+			this.replaceChildren(
+				shouldClone ? document.importNode(instance, true) : instance,
+			);
+		}
+
+		if ((instance === null || instance === undefined) && messageOnNullish) {
+			throw new TypeError(
+				`Module at ${
+					path
+						? JSON.stringify(new WikikiUiElement.wikiki.Path(path).toString())
+						: "unknown path"
+				} ${messageOnNullish}. UI instances and creatable components may not instantiate into nullish values. If this is intentional, return an empty DocumentFragment instead.`,
+			);
+		}
+
 		if (!this.shadowRoot) this.setAttribute("init", "");
 	}
 
@@ -154,7 +181,7 @@ class WikikiUi {
 	 */
 	create(path) {
 		const element = document.createElement("wikiki-ui");
-		element.setAttribute("src", String(path));
+		element.setAttribute("src", new WikikiPath(path).toPath());
 		return element;
 	}
 }
@@ -194,7 +221,7 @@ function uiEvent(event, hookPath, hookName = event.type, ...args) {
 	}
 
 	const element = ui(event.currentTarget);
-	hookPath = new WikikiPath(element.src).resolve(hookPath).toString();
+	hookPath = new WikikiPath(element.src).resolve(hookPath).toPath();
 	console.debug(
 		"Got an event <",
 		event,
@@ -204,13 +231,7 @@ function uiEvent(event, hookPath, hookName = event.type, ...args) {
 		JSON.stringify(hookPath),
 		"...",
 	);
-	wikikiRunnerDispatch.runHook(
-		hookPath,
-		hookName,
-		element,
-		event,
-		...args,
-	);
+	wikikiRunnerDispatch.runHook(hookPath, hookName, element, event, ...args);
 }
 
 /**
@@ -232,6 +253,9 @@ function uiSubmit(event, hookPath, hookName = event.type, ...args) {
 	return uiEvent(event, hookPath, hookName, data, ...args);
 }
 
-wikikiUniversals.set("/ui", new WikikiUi(wikiki, wikikiRunnerDispatch).setup());
+wikikiUniversals.set(
+	"/ui.ujs",
+	new WikikiUi(wikiki, wikikiRunnerDispatch).setup(),
+);
 
-//# sourceURL=wikiki:///ui
+//# sourceURL=wikiki:///ui.ujs

@@ -10,64 +10,52 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/ui/resources",
-      "external": "./index.html",
-      "kind": "html"
+      "path": "/ui/resources/index.html",
+      "external": "./index.html"
     },
     {
-      "path": "/ui/resources/init",
-      "external": "./init.js",
-      "kind": "js"
+      "path": "/ui/resources/init.js",
+      "external": "./init.js"
     },
     {
-      "path": "/ui/resources/new",
-      "external": "./new.js",
-      "kind": "js"
+      "path": "/ui/resources/new.js",
+      "external": "./new.js"
     },
     {
-      "path": "/ui/resources/clear",
-      "external": "./clear.js",
-      "kind": "js"
+      "path": "/ui/resources/clear.js",
+      "external": "./clear.js"
     },
     {
-      "path": "/ui/resources/editor",
-      "external": "./editor/index.html",
-      "kind": "html"
+      "path": "/ui/resources/editor/index.html",
+      "external": "./editor/index.html"
     },
     {
-      "path": "/ui/resources/editor/init",
-      "external": "./editor/init.js",
-      "kind": "js"
+      "path": "/ui/resources/editor/init.js",
+      "external": "./editor/init.js"
     },
     {
-      "path": "/ui/resources/editor/apply",
-      "external": "./editor/apply.js",
-      "kind": "js"
+      "path": "/ui/resources/editor/apply.js",
+      "external": "./editor/apply.js"
     },
     {
-      "path": "/ui/resources/item",
-      "external": "./item/index.html",
-      "kind": "html"
+      "path": "/ui/resources/item/index.html",
+      "external": "./item/index.html"
     },
     {
-      "path": "/ui/resources/item/init",
-      "external": "./item/init.js",
-      "kind": "js"
+      "path": "/ui/resources/item/init.js",
+      "external": "./item/init.js"
     },
     {
-      "path": "/ui/resources/item/edit",
-      "external": "./item/edit.js",
-      "kind": "js"
+      "path": "/ui/resources/item/edit.js",
+      "external": "./item/edit.js"
     },
     {
-      "path": "/ui/resources/item/delete",
-      "external": "./item/delete.js",
-      "kind": "js"
+      "path": "/ui/resources/item/delete.js",
+      "external": "./item/delete.js"
     },
     {
-      "path": "/ui/resources/.manifest",
-      "external": "./.manifest.json",
-      "kind": "json"
+      "path": "/ui/resources/.manifest.json",
+      "external": "./.manifest.json"
     }
   ],
   "dependencies": {

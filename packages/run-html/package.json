@@ -10,9 +10,8 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/run/html",
-      "external": "./run-html.js",
-      "kind": "ujs"
+      "path": "/run/html.ujs",
+      "external": "./run-html.js"
     }
   ],
   "dependencies": {

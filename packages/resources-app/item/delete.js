@@ -1,6 +1,6 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = require("/");
+const wikiki = require("/wikiki.ujs");
 
 /**
  * @param {WikikiUiElement} ui

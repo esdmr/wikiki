@@ -10,34 +10,28 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/ui/todo-list",
-      "external": "./index.html",
-      "kind": "html"
+      "path": "/ui/todo-list/index.html",
+      "external": "./index.html"
     },
     {
-      "path": "/ui/todo-list/add",
-      "external": "./add.js",
-      "kind": "js"
+      "path": "/ui/todo-list/add.js",
+      "external": "./add.js"
     },
     {
-      "path": "/ui/todo-list/item",
-      "external": "./item/index.html",
-      "kind": "html"
+      "path": "/ui/todo-list/item/index.html",
+      "external": "./item/index.html"
     },
     {
-      "path": "/ui/todo-list/item/init",
-      "external": "./item/init.js",
-      "kind": "js"
+      "path": "/ui/todo-list/item/init.js",
+      "external": "./item/init.js"
     },
     {
-      "path": "/ui/todo-list/item/delete",
-      "external": "./item/delete.js",
-      "kind": "js"
+      "path": "/ui/todo-list/item/delete.js",
+      "external": "./item/delete.js"
     },
     {
-      "path": "/ui/todo-list/.manifest",
-      "external": "./.manifest.json",
-      "kind": "json"
+      "path": "/ui/todo-list/.manifest.json",
+      "external": "./.manifest.json"
     }
   ],
   "dependencies": {

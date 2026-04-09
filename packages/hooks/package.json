@@ -10,9 +10,8 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/hooks",
-      "external": "./hooks.js",
-      "kind": "ujs"
+      "path": "/hooks.ujs",
+      "external": "./hooks.js"
     }
   ],
   "dependencies": {

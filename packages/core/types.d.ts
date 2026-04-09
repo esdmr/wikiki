@@ -1,7 +1,6 @@
 interface WikikiResourceInit {
 	element?: HTMLScriptElement;
-	path?: string;
-	kind?: string;
+	path?: string | WikikiPath;
 	content?: string;
 }
 
@@ -20,4 +19,5 @@ interface WikikiEventTypes {
 interface WikikiListingOptions {
 	recursive?: boolean;
 	phantoms?: boolean;
+	relative?: boolean;
 }

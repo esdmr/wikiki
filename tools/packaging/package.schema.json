@@ -99,9 +99,6 @@
         },
         "inline": {
           "type": "string"
-        },
-        "kind": {
-          "type": "string"
         }
       },
       "required": [

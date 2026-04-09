@@ -10,9 +10,8 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/ui",
-      "external": "./ui.js",
-      "kind": "ujs"
+      "path": "/ui.ujs",
+      "external": "./ui.js"
     }
   ],
   "dependencies": {

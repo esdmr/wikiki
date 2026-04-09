@@ -10,24 +10,20 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/ui/app-launcher",
-      "external": "./index.html",
-      "kind": "html"
+      "path": "/ui/app-launcher/index.html",
+      "external": "./index.html"
     },
     {
-      "path": "/ui/app-launcher/init",
-      "external": "./init.js",
-      "kind": "js"
+      "path": "/ui/app-launcher/init.js",
+      "external": "./init.js"
     },
     {
-      "path": "/ui/app-launcher/open",
-      "external": "./open.js",
-      "kind": "js"
+      "path": "/ui/app-launcher/open.js",
+      "external": "./open.js"
     },
     {
-      "path": "/ui/app-launcher/close",
-      "external": "./close.js",
-      "kind": "js"
+      "path": "/ui/app-launcher/close.js",
+      "external": "./close.js"
     }
   ],
   "dependencies": {

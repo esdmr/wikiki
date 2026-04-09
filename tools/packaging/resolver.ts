@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import type { WikikiResourceInit } from './index.ts';
 
 function resolve(name: string, base: Readonly<URL>) {
 	const require = createRequire(base);

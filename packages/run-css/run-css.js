@@ -7,6 +7,9 @@ class WikikiCssRunner {
 			get text() {
 				return resource.content;
 			},
+			get path() {
+				return resource.path;
+			},
 			create() {
 				const root = document.createElement("style");
 				root.textContent = resource.content;
@@ -17,6 +20,6 @@ class WikikiCssRunner {
 	}
 }
 
-wikikiUniversals.set("/run/css", new WikikiCssRunner());
+wikikiUniversals.set("/run/css.ujs", new WikikiCssRunner());
 
-//# sourceURL=wikiki:///run/css
+//# sourceURL=wikiki:///run/css.ujs

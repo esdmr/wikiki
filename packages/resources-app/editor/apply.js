@@ -1,6 +1,6 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = require("/");
+const wikiki = require("/wikiki.ujs");
 
 /**
  * @param {WikikiUiElement} ui
@@ -13,7 +13,6 @@ exports.handleEvent = (ui, event) => {
 	);
 	const resource = new wikiki.Resource({
 		path: String(data.get("path")),
-		kind: String(data.get("kind")),
 		content: String(data.get("content")),
 	});
 	wikiki.write(resource);

@@ -34,11 +34,11 @@ class WikikiPath {
 		return this.#level;
 	}
 
-	get absolute() {
+	get isAbsolute() {
 		return this.#level === Infinity;
 	}
 
-	get relative() {
+	get isRelative() {
 		return this.#level < Infinity;
 	}
 
@@ -48,6 +48,16 @@ class WikikiPath {
 	/** @type {readonly string[]} */
 	get parts() {
 		return this.#parts;
+	}
+
+	#isLeaf = false;
+
+	get isLeaf() {
+		return this.#isLeaf;
+	}
+
+	get isBranch() {
+		return !this.#isLeaf;
 	}
 
 	/**
@@ -60,12 +70,13 @@ class WikikiPath {
 	reset() {
 		this.#level = 0;
 		this.#parts.length = 0;
+		this.branchDown();
 		return this;
 	}
 
 	root() {
+		this.reset();
 		this.#level = Infinity;
-		this.#parts.length = 0;
 		return this;
 	}
 
@@ -76,6 +87,7 @@ class WikikiPath {
 			this.#parts.pop();
 		}
 
+		this.branchDown();
 		return this;
 	}
 
@@ -94,13 +106,52 @@ class WikikiPath {
 		}
 
 		this.#parts.push(name);
+		this.#isLeaf = true;
 		return this;
 	}
 
-	toString() {
-		const base = this.#level === Infinity ? "/" : "../".repeat(this.#level);
+	branchUp() {
+		if (this.#isLeaf) this.parent();
+		return this;
+	}
+
+	branchDown() {
+		this.#isLeaf = false;
+		return this;
+	}
+
+	leaf() {
+		this.#isLeaf = this.#parts.length > 0;
+		return this;
+	}
+
+	toPath() {
+		const base = this.isAbsolute ? "/" : "../".repeat(this.#level);
 		const parts = this.#parts.join("/");
-		return this.#level === Infinity || parts ? base + parts : base.slice(0, -1);
+		return this.isAbsolute || parts ? base + parts : base.slice(0, -1);
+	}
+
+	/**
+	 * @param {string | WikikiPath} [base]
+	 * @returns {string}
+	 */
+	toAbsolutePath(base) {
+		if (this.isAbsolute) return this.toPath();
+		if (base) return new WikikiPath(base).resolve(this).toAbsolutePath();
+		throw new Error("Expected an absolute path");
+	}
+
+	toString() {
+		const path = this.toPath();
+		return !path || path.endsWith("/") || this.#isLeaf ? path : path + "/";
+	}
+
+	toURL() {
+		if (this.isRelative) {
+			throw new Error("Cannot create a URL from a relative path");
+		}
+
+		return new URL("wikiki://" + encodeURI(this.toString()));
 	}
 
 	copy() {
@@ -111,10 +162,14 @@ class WikikiPath {
 	 * @param {string | WikikiPath} other
 	 */
 	join(other) {
-		for (const name of String(other).split("/")) {
+		other = String(other);
+		if (!other) return this;
+
+		for (const name of other.split("/")) {
 			switch (name) {
 				case "":
 				case ".":
+					this.branchDown();
 					break;
 
 				case "..":
@@ -135,6 +190,7 @@ class WikikiPath {
 	resolve(other) {
 		other = String(other);
 		if (other.startsWith("/")) this.root();
+		else this.branchUp();
 		this.join(other);
 		return this;
 	}
@@ -189,22 +245,24 @@ class WikikiResource {
 		);
 	}
 
-	/** @readonly */ #kind;
-
 	get kind() {
-		return this.#kind;
+		const lastSlash = this.#path.lastIndexOf("/");
+		const lastDot = this.#path.lastIndexOf(".");
+		return lastDot <= lastSlash + 1 ? "" : this.#path.slice(lastDot + 1);
+	}
+
+	get ujs() {
+		return this.kind === "ujs";
 	}
 
 	/** @readonly */ #initialType;
 
 	get abnormallyPreloaded() {
-		return SPECIAL_TYPES.has(this.#initialType) && this.#kind !== "ujs";
+		return SPECIAL_TYPES.has(this.#initialType) && !this.ujs;
 	}
 
 	get abnormallyMissing() {
-		return (
-			this.#kind === "ujs" && !JAVASCRIPT_MEDIA_TYPES.has(this.#initialType)
-		);
+		return this.ujs && !JAVASCRIPT_MEDIA_TYPES.has(this.#initialType);
 	}
 
 	/**
@@ -215,15 +273,16 @@ class WikikiResource {
 		this.#element = element;
 		this.#initialType = options.element?.type ?? "";
 
+		// Path should use `toPath` and not `toAbsolutePath`, despite the fact that
+		// it should be absolute. This is to allow using `denormalized` to find
+		// resources with invalid paths.
+		//
+		// FIXME: Maybe this is not such a good idea?
 		const path = options.path ?? element.dataset.path;
-		this.#path = path ?? "";
-		element.dataset.path = path;
+		this.#path = new WikikiPath(path).toPath();
+		element.dataset.path = this.#path;
 
-		const kind = options.kind ?? element.dataset.kind;
-		this.#kind = kind ?? "";
-		element.dataset.kind = kind;
-
-		if (kind === "ujs") {
+		if (this.ujs) {
 			element.removeAttribute("type");
 		} else {
 			element.type = "application/octet-stream";
@@ -299,7 +358,7 @@ class Wikiki extends EventTarget {
 				"Resource <",
 				resource,
 				"> has a denormalized path.",
-				resource.kind === "ujs"
+				resource.ujs
 					? "Trying to ignore it, but it is a ujs. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
@@ -316,7 +375,7 @@ class Wikiki extends EventTarget {
 				"> has the same path as resource <",
 				oldResource,
 				">.",
-				resource.kind === "ujs"
+				resource.ujs
 					? "Trying to ignore it, but it is a ujs. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
@@ -395,26 +454,34 @@ class Wikiki extends EventTarget {
 	 * @param {string | WikikiPath} path
 	 */
 	read(path) {
-		return this.#resources.get(String(path));
+		path = new WikikiPath(path).toAbsolutePath();
+		return this.#resources.get(path);
 	}
 
 	/**
-	 * @param {string} prefix
+	 * @param {string | WikikiPath} path
 	 * @param {WikikiListingOptions} [options]
 	 */
-	list(prefix, options = {}) {
-		prefix = prefix.endsWith("/") ? prefix : prefix + "/";
+	list(path, options = {}) {
+		path = new WikikiPath(path);
+		if (path.isRelative) throw new Error("Expected an absolute path");
+		path = path.branchDown().toString();
 
 		/** @type {Set<string>} */
 		const items = new Set();
 
 		for (const i of this.#resources.keys()) {
-			if (!i.startsWith(prefix)) continue;
+			if (!i.startsWith(path)) continue;
 
-			if (options.recursive || !i.includes("/", prefix.length + 1)) {
-				items.add(i);
+			if (options.recursive || !i.includes("/", path.length + 1)) {
+				items.add(i.slice(options.relative ? path.length : 0));
 			} else if (options.phantoms) {
-				items.add(i.slice(0, i.indexOf("/", prefix.length + 1)));
+				items.add(
+					i.slice(
+						options.relative ? path.length : 0,
+						i.indexOf("/", path.length + 1),
+					),
+				);
 			}
 		}
 
@@ -463,9 +530,10 @@ class Wikiki extends EventTarget {
 	}
 
 	/**
-	 * @param {string} path
+	 * @param {string | WikikiPath} path
 	 */
 	delete(path) {
+		path = new WikikiPath(path).toAbsolutePath();
 		const oldResource = this.#resources.get(path);
 		if (!oldResource) return true;
 
@@ -484,7 +552,7 @@ class Wikiki extends EventTarget {
 			return false;
 		}
 
-		if (oldResource.kind === "ujs") {
+		if (oldResource.ujs) {
 			wikikiUniversals.delete(oldResource.path);
 		}
 
@@ -499,6 +567,6 @@ class Wikiki extends EventTarget {
 const wikiki = new Wikiki().setup();
 
 /** @type {Map<string, unknown>} */
-const wikikiUniversals = new Map([["/", wikiki]]);
+const wikikiUniversals = new Map([["/wikiki.ujs", wikiki]]);
 
-//# sourceURL=wikiki:///
+//# sourceURL=wikiki:///wikiki.ujs

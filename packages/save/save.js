@@ -43,6 +43,6 @@ class WikikiSaver {
 	}
 }
 
-wikikiUniversals.set("/save", new WikikiSaver().setup());
+wikikiUniversals.set("/save.ujs", new WikikiSaver().setup());
 
-//# sourceURL=wikiki:///save
+//# sourceURL=wikiki:///save.ujs

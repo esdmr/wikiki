@@ -1,17 +1,16 @@
 <h1>Resources</h1>
-<button onclick="uiEvent(event, 'init')">Refresh</button>
-<button onclick="uiEvent(event, 'new')">New</button>
+<button onclick="uiEvent(event, 'init.js')">Refresh</button>
+<button onclick="uiEvent(event, 'new.js')">New</button>
 <table>
 	<thead>
 		<tr>
 			<th align="left">Path</th>
-			<th>Kind</th>
 			<th>Action</th>
 		</tr>
 	</thead>
 	<tbody slot="list"></tbody>
 </table>
-<dialog slot="dialog" onclose="uiEvent(event, 'clear')">
+<dialog slot="dialog" onclose="uiEvent(event, 'clear.js')">
 	<form method="dialog"><button>Close</button></form>
 	<div slot="editor"></div>
 </dialog>

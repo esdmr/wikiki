@@ -7,6 +7,9 @@ class WikikiHtmlRunner {
 			get text() {
 				return resource.content;
 			},
+			get path() {
+				return resource.path;
+			},
 			create() {
 				const wrapper = document.createElement("template");
 				wrapper.innerHTML = resource.content.trim();
@@ -16,6 +19,6 @@ class WikikiHtmlRunner {
 	}
 }
 
-wikikiUniversals.set("/run/html", new WikikiHtmlRunner());
+wikikiUniversals.set("/run/html.ujs", new WikikiHtmlRunner());
 
-//# sourceURL=wikiki:///run/html
+//# sourceURL=wikiki:///run/html.ujs

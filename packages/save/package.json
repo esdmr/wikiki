@@ -10,9 +10,8 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/save",
-      "external": "./save.js",
-      "kind": "ujs"
+      "path": "/save.ujs",
+      "external": "./save.js"
     }
   ],
   "dependencies": {

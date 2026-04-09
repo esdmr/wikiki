@@ -10,9 +10,8 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/",
-      "external": "./core.js",
-      "kind": "ujs"
+      "path": "/wikiki.ujs",
+      "external": "./core.js"
     }
   ]
 }

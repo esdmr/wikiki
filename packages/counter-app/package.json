@@ -10,19 +10,16 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/ui/counter",
-      "external": "./index.html",
-      "kind": "html"
+      "path": "/ui/counter/index.html",
+      "external": "./index.html"
     },
     {
-      "path": "/ui/counter/increment",
-      "external": "./increment.js",
-      "kind": "js"
+      "path": "/ui/counter/increment.js",
+      "external": "./increment.js"
     },
     {
-      "path": "/ui/counter/.manifest",
-      "external": "./.manifest.json",
-      "kind": "json"
+      "path": "/ui/counter/.manifest.json",
+      "external": "./.manifest.json"
     }
   ],
   "dependencies": {

@@ -1,6 +1,6 @@
 /** @type {WikikiUi} */
 // @ts-ignore
-const { create } = require("/ui");
+const { create } = require("/ui.ujs");
 
 /**
  *
@@ -9,7 +9,7 @@ const { create } = require("/ui");
  * @param {FormData} data
  */
 exports.handleEvent = (ui, event, data) => {
-	const element = create("/ui/todo-list/item");
+	const element = create("/ui/todo-list/item/init.js");
 	element.dataset.content = String(data.get("content"));
 	ui.getSlot("list").append(element);
 };

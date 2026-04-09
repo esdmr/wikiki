@@ -20,15 +20,13 @@ interface WikikiInlineSource {
 
 type WikikiSource = WikikiExternalSource | WikikiInlineSource;
 
-interface WikikiResourceInit {
+export interface WikikiResourceInit {
 	element?: HTMLScriptElement;
 	path?: string;
-	kind?: string;
 	source?: WikikiSource;
 	external?: string;
 	inline?: string;
 }
-
 
 function createResource(
 	init?: { pkg: Package; resource: WikikiResourceInit } | null | undefined,
@@ -37,9 +35,13 @@ function createResource(
 
 	const element = document.createElement("script");
 	element.dataset.path = init.resource.path ?? "";
-	element.dataset.kind = init.resource.kind ?? "";
 
-	if (init.resource.kind !== "ujs") {
+	const lastSlash = element.dataset.path.lastIndexOf("/");
+	const lastDot = element.dataset.path.lastIndexOf(".");
+	const kind =
+		lastDot <= lastSlash + 1 ? "" : element.dataset.path.slice(lastDot + 1);
+
+	if (kind !== "ujs") {
 		element.type = "application/octet-stream";
 	}
 
@@ -61,11 +63,11 @@ function createResource(
 		text = source.text;
 	}
 
-	if (init.resource.kind === "ujs" && !text.includes("use strict")) {
+	if (kind === "ujs" && !text.includes("use strict")) {
 		text = '"use strict";\n' + text;
 	}
 
-	if (init.resource.kind === "ujs" && !text.includes("sourceURL=wikiki://")) {
+	if (kind === "ujs" && !text.includes("sourceURL=wikiki://")) {
 		text += `\n//# sourceURL=wikiki://${encodeURI(init.resource.path ?? "")}`;
 	}
 

@@ -24,12 +24,6 @@ importers:
         specifier: workspace:*
         version: link:../run-js
 
-  packages/bundle:
-    dependencies:
-      '@esdmr/wikiki-core':
-        specifier: workspace:*
-        version: link:../core
-
   packages/core: {}
 
   packages/counter-app:

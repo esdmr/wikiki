@@ -1,3 +1,4 @@
 {
-  "name": "Resources"
+  "name": "Resources",
+  "main": "init.js"
 }
