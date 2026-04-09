@@ -1,4 +1,3 @@
-/// <reference path="../../packages/core/types.d.ts" />
 import { JSDOM } from "jsdom";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -8,6 +7,29 @@ import { Package, resolveRepo } from "./resolver.ts";
 
 const { window, reconfigure } = new JSDOM();
 const { document } = window;
+
+interface WikikiExternalSource {
+	type: "external";
+	src: string;
+}
+
+interface WikikiInlineSource {
+	type: "inline";
+	text: string;
+}
+
+type WikikiSource = WikikiExternalSource | WikikiInlineSource;
+
+interface WikikiResourceInit {
+	element?: HTMLScriptElement;
+	path?: string;
+	kind?: string;
+	scope?: string;
+	source?: WikikiSource;
+	external?: string;
+	inline?: string;
+}
+
 
 function createResource(
 	init?: { pkg: Package; resource: WikikiResourceInit } | null | undefined,
