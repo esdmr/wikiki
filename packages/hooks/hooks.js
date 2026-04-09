@@ -24,7 +24,7 @@ class WikikiLifeCycleHooks {
 	 * @readonly
 	 * @param {Event} event
 	 */
-	#onEvent = async (event) => {
+	#onEvent = (event) => {
 		const items = this.#core.list(this.#hookPrefix);
 
 		if (items.size === 0) {
@@ -36,7 +36,7 @@ class WikikiLifeCycleHooks {
 
 		for (const i of items) {
 			try {
-				await this.#runnerDispatch.runHook(i, this.#eventName, event);
+				this.#runnerDispatch.runHook(i, this.#eventName, event);
 			} catch (error) {
 				console.error(
 					"Error while running a",

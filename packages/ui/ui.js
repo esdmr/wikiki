@@ -18,10 +18,10 @@ class WikikiUiElement extends HTMLElement {
 		return this.#isSetup;
 	}
 
-	async connectedCallback() {
+	connectedCallback() {
 		try {
 			if (this.#isSetup) return;
-			await this.#initialize();
+			this.#initialize();
 			this.#isSetup = true;
 		} catch (error) {
 			console.error("Error while rendering UI <", this, ">:", error);
@@ -37,9 +37,8 @@ class WikikiUiElement extends HTMLElement {
 		}
 	}
 
-	async disconnectedCallback() {
+	disconnectedCallback() {
 		try {
-			await undefined;
 			if (this.isConnected || !this.#isSetup) return;
 			this.#isSetup = false;
 			this.#uninitialize();
@@ -70,10 +69,10 @@ class WikikiUiElement extends HTMLElement {
 		throw new Error(`Could not find a slot named ${JSON.stringify(name)}`);
 	}
 
-	async #initialize() {
+	#initialize() {
 		if (this.hasAttribute("init") || this.shadowRoot) return;
 		const source = this.getAttribute("src") ?? "";
-		const api = await WikikiUiElement.wikikiRunnerDispatch.run(source);
+		const api = WikikiUiElement.wikikiRunnerDispatch.run(source);
 		/** @type {Node} */
 		let instance;
 		let shouldClone;
@@ -84,7 +83,7 @@ class WikikiUiElement extends HTMLElement {
 			"create" in api &&
 			typeof api.create === "function"
 		) {
-			instance = await api.create();
+			instance = api.create();
 			shouldClone = false;
 		} else {
 			instance = /** @type {Node} */ (api);
@@ -109,11 +108,11 @@ class WikikiUiElement extends HTMLElement {
 			JSON.stringify(hookPath),
 			"...",
 		);
-		await wikikiRunnerDispatch.runHook(hookPath, "init", this);
+		wikikiRunnerDispatch.runHook(hookPath, "init", this);
 		if (!this.shadowRoot) this.setAttribute("init", "");
 	}
 
-	async #uninitialize() {
+	#uninitialize() {
 		this.removeAttribute("init");
 		this.replaceChildren();
 
@@ -189,7 +188,7 @@ function ui(element) {
  * @param {string} [hookName]
  * @param {...unknown} args
  */
-async function uiEvent(event, hookPath, hookName = event.type, ...args) {
+function uiEvent(event, hookPath, hookName = event.type, ...args) {
 	if (!(event.currentTarget instanceof Element)) {
 		throw new Error("Event does not have a valid currentTarget");
 	}
@@ -205,7 +204,7 @@ async function uiEvent(event, hookPath, hookName = event.type, ...args) {
 		JSON.stringify(hookPath),
 		"...",
 	);
-	await wikikiRunnerDispatch.runHook(
+	wikikiRunnerDispatch.runHook(
 		hookPath,
 		hookName,
 		element,
@@ -220,7 +219,7 @@ async function uiEvent(event, hookPath, hookName = event.type, ...args) {
  * @param {string} [hookName]
  * @param {...unknown} args
  */
-async function uiSubmit(event, hookPath, hookName = event.type, ...args) {
+function uiSubmit(event, hookPath, hookName = event.type, ...args) {
 	if (!(event.target instanceof HTMLFormElement)) {
 		throw new TypeError(
 			"Cannot fetch the FormData for an event which does not target HTMLFormElement",

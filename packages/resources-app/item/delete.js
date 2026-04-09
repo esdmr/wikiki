@@ -1,13 +1,13 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = await require("/");
+const wikiki = require("/");
 
 /**
  * @param {WikikiUiElement} ui
  */
-exports.handleEvent = async (ui) => {
+exports.handleEvent = (ui) => {
 	if (!ui.dataset.path) return;
-	if (await wikiki.delete(ui.dataset.path)) {
+	if (wikiki.delete(ui.dataset.path)) {
 		ui.remove();
 	}
 };

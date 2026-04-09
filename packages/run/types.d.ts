@@ -1,1 +1,1 @@
-type WikikiBuiltinRunner = (resource: WikikiResource) => Promise<unknown>;
+type WikikiBuiltinRunner = (resource: WikikiResource) => unknown;

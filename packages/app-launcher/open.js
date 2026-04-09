@@ -1,6 +1,6 @@
 /** @type {WikikiUi} */
 // @ts-ignore
-const { create } = await require("/ui");
+const { create } = require("/ui");
 
 /**
  * @param {WikikiUiElement} ui

@@ -270,97 +270,10 @@ class WikikiResourceEvent extends Event {
 	}
 }
 
-/**
- * @template T
- */
-class WikikiTarget {
-	/** @readonly @type {Map<string | keyof T, Map<WikikiEventHandler<any>, WikikiEventListenerOptions>>} */
-	#events = new Map();
-
-	/**
-	 * @template {keyof T} K
-	 * @param {K} type
-	 * @param {WikikiEventHandler<T[K] & Event>} handler
-	 * @param {WikikiEventListenerOptions} [options]
-	 */
-	addEventListener(type, handler, options = {}) {
-		const listeners = this.#events.get(type) ?? new Map();
-		this.#events.set(type, listeners);
-		listeners.set(handler, options);
-	}
-
-	/**
-	 * @template {keyof T} K
-	 * @param {K} type
-	 * @param {WikikiEventHandler<T[K] & Event>} handler
-	 */
-	removeEventListener(type, handler) {
-		const listeners = this.#events.get(type);
-		if (!listeners) return;
-		listeners.delete(handler);
-	}
-
-	/**
-	 * @param {T[keyof T] & Event} event
-	 */
-	async dispatchEvent(event) {
-		const listeners = this.#events.get(event.type);
-		if (!listeners) return !event.defaultPrevented;
-
-		let immediatePropagationStopped = false;
-
-		Object.defineProperties(event, {
-			target: {
-				get: () => this,
-				configurable: true,
-				enumerable: true,
-			},
-			currentTarget: {
-				get: () => this,
-				configurable: true,
-				enumerable: true,
-			},
-			stopImmediatePropagation: {
-				value: () => {
-					immediatePropagationStopped = true;
-				},
-				writable: true,
-				configurable: true,
-				enumerable: true,
-			},
-		});
-
-		for (const [fn, options] of listeners) {
-			if (options.signal?.aborted) {
-				listeners.delete(fn);
-				continue;
-			}
-
-			try {
-				await fn(event);
-			} catch (error) {
-				console.error(
-					"Error while running an event handler. Ignoring it.",
-					error,
-				);
-			}
-
-			if (options.once) listeners.delete(fn);
-			if (immediatePropagationStopped) break;
-		}
-
-		return !event.defaultPrevented;
-	}
-}
-
-/**
- * @extends {WikikiTarget<WikikiEventTypes>}
- */
-class Wikiki extends WikikiTarget {
+class Wikiki extends EventTarget {
 	/** @readonly */ Path = WikikiPath;
 	/** @readonly */ Resource = WikikiResource;
 	/** @readonly */ ResourceEvent = WikikiResourceEvent;
-	/** @readonly */ Target = WikikiTarget;
 
 	/** @readonly @type {Map<string, WikikiResource>} */
 	#resources = new Map();
@@ -368,14 +281,14 @@ class Wikiki extends WikikiTarget {
 	/**
 	 * @param {WikikiResource} resource
 	 */
-	async #addResource(resource) {
+	#addResource(resource) {
 		if (resource.abnormallyPreloaded) {
 			console.warn(
 				"Resource <",
 				resource,
 				"> was marked with a special media type, but it is not in the universal scope. Something weird is going on. Proceed with caution.",
 			);
-			await this.dispatchEvent(
+			this.dispatchEvent(
 				new WikikiResourceEvent("abnormallyPreloaded", resource),
 			);
 		}
@@ -386,7 +299,7 @@ class Wikiki extends WikikiTarget {
 				resource,
 				"> was in the universal scope, but it is not marked with a JavaScript media type. This will probably break something!",
 			);
-			await this.dispatchEvent(
+			this.dispatchEvent(
 				new WikikiResourceEvent("abnormallyMissing", resource),
 			);
 		}
@@ -400,9 +313,7 @@ class Wikiki extends WikikiTarget {
 					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
-			await this.dispatchEvent(
-				new WikikiResourceEvent("denormalized", resource),
-			);
+			this.dispatchEvent(new WikikiResourceEvent("denormalized", resource));
 			return false;
 		}
 
@@ -419,14 +330,14 @@ class Wikiki extends WikikiTarget {
 					? "Trying to ignore it, but it has a universal scope. This will probably break something!"
 					: "Ignoring it. This might break something!",
 			);
-			await this.dispatchEvent(
+			this.dispatchEvent(
 				new WikikiResourceEvent("duplicated", resource, oldResource),
 			);
 			return false;
 		}
 
 		if (
-			await this.dispatchEvent(
+			this.dispatchEvent(
 				new WikikiResourceEvent("discovered", resource, undefined, {
 					cancelable: true,
 				}),
@@ -439,7 +350,7 @@ class Wikiki extends WikikiTarget {
 		return false;
 	}
 
-	/** @readonly */ #onLoad = async () => {
+	/** @readonly */ #onLoad = () => {
 		console.group("Page load was dispatched.");
 
 		try {
@@ -447,7 +358,7 @@ class Wikiki extends WikikiTarget {
 
 			for (const i of document.head.querySelectorAll("script")) {
 				const resource = new WikikiResource({ element: i });
-				const result = await this.#addResource(resource);
+				const result = this.#addResource(resource);
 
 				if (result && resource.abnormallyMissing) {
 					const { previousSibling, parentElement } = i;
@@ -476,7 +387,7 @@ class Wikiki extends WikikiTarget {
 				"Done discovering resources. Dispatching boot lifecycle event...",
 			);
 
-			await this.dispatchEvent(new Event("boot"));
+			this.dispatchEvent(new Event("boot"));
 
 			console.info("Boot lifecycle is done.");
 		} finally {
@@ -523,15 +434,15 @@ class Wikiki extends WikikiTarget {
 	/**
 	 * @param {WikikiResource} resource
 	 */
-	async write(resource) {
+	write(resource) {
 		const oldResource = this.#resources.get(resource.path);
 
 		if (
-			!(await this.dispatchEvent(
+			!this.dispatchEvent(
 				new WikikiResourceEvent("write", resource, oldResource, {
 					cancelable: true,
 				}),
-			))
+			)
 		) {
 			console.debug(
 				"Rejecting to write the resource <",
@@ -564,16 +475,16 @@ class Wikiki extends WikikiTarget {
 	/**
 	 * @param {string} path
 	 */
-	async delete(path) {
+	delete(path) {
 		const oldResource = this.#resources.get(path);
 		if (!oldResource) return true;
 
 		if (
-			!(await this.dispatchEvent(
+			!this.dispatchEvent(
 				new WikikiResourceEvent("delete", oldResource, undefined, {
 					cancelable: true,
 				}),
-			))
+			)
 		) {
 			console.debug(
 				"Rejecting to delete the resource <",

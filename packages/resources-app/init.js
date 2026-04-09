@@ -1,14 +1,14 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = await require("/");
+const wikiki = require("/");
 /** @type {WikikiUi} */
 // @ts-ignore
-const { create } = await require("/ui");
+const { create } = require("/ui");
 
 /**
  * @param {WikikiUiElement} ui
  */
-exports.handleEvent = async (ui) => {
+exports.handleEvent = (ui) => {
 	const items = wikiki.list("/", { recursive: true });
 	ui.getSlot("list").replaceChildren(
 		...Array.from(items, (i) => {

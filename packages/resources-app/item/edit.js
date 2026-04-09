@@ -1,9 +1,9 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = await require("/");
+const wikiki = require("/");
 /** @type {WikikiUi} */
 // @ts-ignore
-const wikikiUi = await require("/ui");
+const wikikiUi = require("/ui");
 
 /**
  * @param {WikikiUiElement} ui

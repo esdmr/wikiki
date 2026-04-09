@@ -2,7 +2,7 @@
 
 class WikikiHtmlRunner {
 	/** @type {WikikiBuiltinRunner} */
-	async run(resource) {
+	run(resource) {
 		return {
 			get text() {
 				return resource.content;

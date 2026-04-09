@@ -2,6 +2,6 @@
  * @param {WikikiUiElement} ui
  * @param {Event} event
  */
-exports.handleEvent = async (ui, event) => {
+exports.handleEvent = (ui, event) => {
 	ui.getSlot("editor").replaceChildren();
 };

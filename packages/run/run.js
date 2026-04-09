@@ -1,13 +1,9 @@
 "use strict";
 
-const AsyncFunction = /** @type {FunctionConstructor} */ (
-	async function () {}.constructor
-);
-
 class WikikiRunnerDispatch {
 	/** @readonly */ #core;
 
-	/** @readonly @type {WeakMap<WikikiResource, Promise<unknown>>} */
+	/** @readonly @type {WeakMap<WikikiResource, unknown>} */
 	#apis = new WeakMap();
 
 	/**
@@ -19,9 +15,9 @@ class WikikiRunnerDispatch {
 
 	/**
 	 * @param {string | WikikiPath | WikikiResource} resource
-	 * @returns {Promise<unknown>}
+	 * @returns {unknown}
 	 */
-	async run(resource) {
+	run(resource) {
 		if (!(resource instanceof WikikiResource)) {
 			const resolved = this.#core.read(String(resource));
 			if (!resolved) return;
@@ -34,13 +30,12 @@ class WikikiRunnerDispatch {
 
 			case "g":
 				if (this.#apis.has(resource)) return this.#apis.get(resource);
-				const apiPromise = this.runHook(
+				const api = this.runHook(
 					new WikikiPath("/run").child(resource.kind),
 					"run",
 					resource,
 				);
-				this.#apis.set(resource, apiPromise);
-				const api = await apiPromise;
+				this.#apis.set(resource, api);
 				return api;
 
 			case "":
@@ -58,20 +53,18 @@ class WikikiRunnerDispatch {
 	 * @param {PropertyKey} [hookName]
 	 * @param  {...unknown} args
 	 */
-	async runHook(resource, hookName, ...args) {
-		const api = /** @type {Record<PropertyKey, any>} */ (
-			await this.run(resource)
-		);
+	runHook(resource, hookName, ...args) {
+		const api = /** @type {Record<PropertyKey, any>} */ (this.run(resource));
 
 		if (typeof api !== "object" || !api) return;
 
 		if (hookName && hookName in api && typeof api[hookName] === "function") {
-			const result = await api[hookName](...args);
+			const result = api[hookName](...args);
 			return result;
 		}
 
 		if ("handleEvent" in api && typeof api.handleEvent === "function") {
-			const result = await api.handleEvent(...args);
+			const result = api.handleEvent(...args);
 			return result;
 		}
 	}
@@ -82,7 +75,7 @@ const wikikiRunnerDispatch = new WikikiRunnerDispatch(wikiki);
 /**
  * @param {string | WikikiResource} resource
  */
-async function run(resource) {
+function run(resource) {
 	return wikikiRunnerDispatch.run(resource);
 }
 

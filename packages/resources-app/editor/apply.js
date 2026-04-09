@@ -1,12 +1,12 @@
 /** @type {Wikiki} */
 // @ts-ignore
-const wikiki = await require("/");
+const wikiki = require("/");
 
 /**
  * @param {WikikiUiElement} ui
  * @param {SubmitEvent} event
  */
-exports.handleEvent = async (ui, event) => {
+exports.handleEvent = (ui, event) => {
 	const data = new FormData(
 		/** @type {HTMLFormElement} */ (event.target),
 		event.submitter,
@@ -17,5 +17,5 @@ exports.handleEvent = async (ui, event) => {
 		scope: String(data.get("scope")),
 		content: String(data.get("content")),
 	});
-	await wikiki.write(resource);
+	wikiki.write(resource);
 };

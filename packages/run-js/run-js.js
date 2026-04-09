@@ -11,8 +11,8 @@ class WikikiJsRunner {
 	}
 
 	/** @type {WikikiBuiltinRunner} */
-	async run(resource) {
-		const fn = new AsyncFunction(
+	run(resource) {
+		const fn = new Function(
 			"require",
 			"exports",
 			"'use strict';\n" +
@@ -24,11 +24,11 @@ class WikikiJsRunner {
 			configurable: true,
 		});
 		const api = {};
-		await fn(
+		fn(
 			/**
 			 * @param {string | WikikiPath} path
 			 */
-			async (path) => {
+			(path) => {
 				return this.#runnerDispatch.run(
 					new WikikiPath(resource.path).resolve(path),
 				);
