@@ -1,8 +1,4 @@
-/** @type {Wikiki} */
-// @ts-ignore
-const wikiki = require("/wikiki.ujs");
-/** @type {WikikiHtml} */
-// @ts-ignore
+const wikiki = require("wikiki:///wikiki.ujs");
 const html = require("./index.html");
 
 /**

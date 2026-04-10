@@ -1,9 +1,6 @@
-/** @type {WikikiUi} */
-// @ts-ignore
-const { create } = require("/ui.ujs");
+const { create } = require("wikiki:///ui.ujs");
 
 /**
- *
  * @param {WikikiUiElement} ui
  */
 exports.handleEvent = (ui) => {

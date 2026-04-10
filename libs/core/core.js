@@ -321,8 +321,11 @@ class WikikiResourceEvent extends Event {
 
 class Wikiki extends EventTarget {
 	/** @readonly */ Path = WikikiPath;
+	/** @readonly */ WikikiPath = WikikiPath;
 	/** @readonly */ Resource = WikikiResource;
+	/** @readonly */ WikikiResource = WikikiResource;
 	/** @readonly */ ResourceEvent = WikikiResourceEvent;
+	/** @readonly */ WikikiResourceEvent = WikikiResourceEvent;
 
 	/** @readonly @type {Map<string, WikikiResource>} */
 	#resources = new Map();

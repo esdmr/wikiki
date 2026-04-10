@@ -153,6 +153,7 @@ class WikikiUiElement extends HTMLElement {
 
 class WikikiUi {
 	/** @readonly */ Element = WikikiUiElement;
+	/** @readonly */ WikikiUiElement = WikikiUiElement;
 
 	/** @readonly */ #core;
 	/** @readonly */ #runnerDispatch;

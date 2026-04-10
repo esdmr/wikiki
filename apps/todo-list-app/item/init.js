@@ -1,6 +1,4 @@
-/** @type {WikikiHtml} */
-// @ts-ignore
-const html = require('./index.html');
+const html = require("./index.html");
 
 /**
  * @param {WikikiUiElement} ui

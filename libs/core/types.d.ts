@@ -21,3 +21,8 @@ interface WikikiListingOptions {
 	phantoms?: boolean;
 	relative?: boolean;
 }
+
+declare module "wikiki:///wikiki.ujs" {
+	const mod: Wikiki;
+	export = mod;
+}

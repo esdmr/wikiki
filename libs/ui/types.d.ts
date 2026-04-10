@@ -21,3 +21,8 @@ type WikikiUiComponent =
 	| WikikiUiCallableComponent;
 
 type WikikiUiInstanceOrComponent = WikikiUiInstance | WikikiUiComponent;
+
+declare module "wikiki:///ui.ujs" {
+	const mod: WikikiUi;
+	export = mod;
+}
