@@ -1,5 +1,5 @@
 import { JSDOM } from "jsdom";
-import { readFileSync, statSync } from "node:fs";
+import { createWriteStream, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -424,11 +424,36 @@ function createHtml(
 }
 
 if (import.meta.main) {
-	const { positionals } = parseArgs({ allowPositionals: true });
+	const {
+		positionals,
+		values: { help },
+	} = parseArgs({
+		allowPositionals: true,
+		options: {
+			help: {
+				type: "boolean",
+				short: "h",
+			},
+		},
+	});
+
+	if (help) {
+		console.log(
+			"usage: node tools/packaging/index.ts <dirname or package.json> <output .html or - for stdout>",
+		);
+		process.exit(0);
+	}
+
 	let path = positionals[0];
+	let outFile = positionals[1];
 
 	if (!path) {
 		console.error("Missing directory/package.json path.");
+		process.exit(1);
+	}
+
+	if (!outFile) {
+		console.error("Missing output html path.");
 		process.exit(1);
 	}
 
@@ -443,5 +468,16 @@ if (import.meta.main) {
 		JSON.parse(readFileSync(pathToFileURL(path), "utf8")),
 	);
 
-	console.log("<!doctype html>" + createHtml(pkg, repo.resources()).outerHTML);
+	const stream =
+		outFile === "-" ? process.stdout : createWriteStream(outFile, "utf8");
+
+	stream.cork();
+
+	queueMicrotask(() => {
+		stream.uncork();
+	});
+
+	stream.write("<!doctype html>");
+	stream.write(createHtml(pkg, repo.resources()).outerHTML);
+	stream.write("\n");
 }
