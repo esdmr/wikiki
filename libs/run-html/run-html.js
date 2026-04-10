@@ -1,7 +1,7 @@
 "use strict";
 
 class WikikiHtmlRunner {
-	/** @type {WikikiBuiltinRunner} */
+	/** @type {WikikiBuiltinRunner<WikikiHtml>} */
 	run(resource) {
 		return {
 			get text() {

@@ -1,1 +1,1 @@
-type WikikiBuiltinRunner = (resource: WikikiResource) => unknown;
+type WikikiBuiltinRunner<T = unknown> = (resource: WikikiResource) => T;
