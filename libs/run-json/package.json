@@ -1,0 +1,21 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-run-json",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/run/json.ujs",
+      "external": "./run-json.js"
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-core": "workspace:*",
+    "@esdmr/wikiki-run": "workspace:*"
+  }
+}
