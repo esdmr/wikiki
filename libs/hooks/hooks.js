@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiLifeCycleHooks {
 	/** @readonly */ #core;
 	/** @readonly */ #runnerDispatch;
@@ -66,5 +64,3 @@ const wikikiHooksBoot = new WikikiLifeCycleHooks(
 wikikiUniversals.set("/hooks.ujs", {
 	boot: wikikiHooksBoot,
 });
-
-//# sourceURL=wikiki:///hooks.ujs

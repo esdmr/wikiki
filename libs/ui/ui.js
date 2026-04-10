@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiUiElement extends HTMLElement {
 	static wikiki = wikiki;
 	static wikikiRunnerDispatch = wikikiRunnerDispatch;
@@ -260,5 +258,3 @@ wikikiUniversals.set(
 	"/ui.ujs",
 	new WikikiUi(wikiki, wikikiRunnerDispatch).setup(),
 );
-
-//# sourceURL=wikiki:///ui.ujs

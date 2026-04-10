@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiRunnerDispatch {
 	/** @readonly */ #core;
 
@@ -75,7 +73,7 @@ class WikikiRunnerDispatch {
 	runHook(resource, hookName, ...args) {
 		const api = /** @type {Record<PropertyKey, any>} */ (this.run(resource));
 
-		if (typeof api !== "object" && typeof api !== "function" || !api) return;
+		if ((typeof api !== "object" && typeof api !== "function") || !api) return;
 
 		if (hookName && hookName in api && typeof api[hookName] === "function") {
 			const result = api[hookName](...args);
@@ -104,5 +102,3 @@ function run(resource) {
 }
 
 wikikiUniversals.set("/run.ujs", wikikiRunnerDispatch);
-
-//# sourceURL=wikiki:///run.ujs

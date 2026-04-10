@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiCssRunner {
 	/** @type {WikikiBuiltinRunner<WikikiCss>} */
 	run(resource) {
@@ -21,5 +19,3 @@ class WikikiCssRunner {
 }
 
 wikikiUniversals.set("/run/css.ujs", new WikikiCssRunner());
-
-//# sourceURL=wikiki:///run/css.ujs

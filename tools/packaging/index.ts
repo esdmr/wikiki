@@ -63,12 +63,15 @@ function createResource(
 		text = source.text;
 	}
 
-	if (kind === "ujs" && !text.includes("use strict")) {
-		text = '"use strict";\n' + text;
-	}
-
-	if (kind === "ujs" && !text.includes("sourceURL=wikiki://")) {
-		text += `\n//# sourceURL=wikiki://${encodeURI(init.resource.path ?? "")}`;
+	if (kind === "ujs") {
+		text =
+			'"use strict";\n' +
+			text +
+			"\n//# sourceURL=wikiki://" +
+			(init.resource.path ?? "")
+				.split("/")
+				.map((i) => encodeURIComponent(i))
+				.join("/");
 	}
 
 	element.textContent = text;

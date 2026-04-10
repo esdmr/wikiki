@@ -1,5 +1,3 @@
-"use strict";
-
 const JAVASCRIPT_MEDIA_TYPES = new Set([
 	"",
 	"text/javascript",
@@ -146,12 +144,18 @@ class WikikiPath {
 		return !path || path.endsWith("/") || this.#isLeaf ? path : path + "/";
 	}
 
-	toURL() {
+	toURI() {
 		if (this.isRelative) {
-			throw new Error("Cannot create a URL from a relative path");
+			throw new Error("Cannot create a wikiki:// URI from a relative path");
 		}
 
-		return new URL("wikiki://" + encodeURI(this.toString()));
+		return (
+			"wikiki://" +
+			this.toString()
+				.split("/")
+				.map((i) => encodeURIComponent(i))
+				.join("/")
+		);
 	}
 
 	copy() {
@@ -571,5 +575,3 @@ const wikiki = new Wikiki().setup();
 
 /** @type {Map<string, unknown>} */
 const wikikiUniversals = new Map([["/wikiki.ujs", wikiki]]);
-
-//# sourceURL=wikiki:///wikiki.ujs

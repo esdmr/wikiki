@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiJsonRunner {
 	/** @type {WikikiBuiltinRunner} */
 	run(resource) {
@@ -8,5 +6,3 @@ class WikikiJsonRunner {
 }
 
 wikikiUniversals.set("/run/json.ujs", new WikikiJsonRunner());
-
-//# sourceURL=wikiki:///run/json.ujs

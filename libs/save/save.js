@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiSaver {
 	save() {
 		const fileName = location.pathname
@@ -44,5 +42,3 @@ class WikikiSaver {
 }
 
 wikikiUniversals.set("/save.ujs", new WikikiSaver().setup());
-
-//# sourceURL=wikiki:///save.ujs

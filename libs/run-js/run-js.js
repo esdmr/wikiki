@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiJsRunner {
 	#core;
 	#runnerDispatch;
@@ -67,9 +65,9 @@ class WikikiJsRunner {
 			"exports",
 			"__dirname",
 			"__filename",
-			"'use strict';\n" +
+			'"use strict";\n' +
 				resource.content +
-				`\n//# sourceURL=wikiki://${encodeURI(resource.path)}`,
+				`\n//# sourceURL=${new this.#core.Path(resource.path).toURI()}`,
 		);
 		Object.defineProperty(fn, "name", {
 			value: "wikiki://" + resource.path,
@@ -85,5 +83,3 @@ wikikiUniversals.set(
 	"/run/js.ujs",
 	new WikikiJsRunner(wikiki, wikikiRunnerDispatch),
 );
-
-//# sourceURL=wikiki:///run/js.ujs

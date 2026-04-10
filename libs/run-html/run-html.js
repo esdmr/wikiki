@@ -1,5 +1,3 @@
-"use strict";
-
 class WikikiHtmlRunner {
 	/** @type {WikikiBuiltinRunner<WikikiHtml>} */
 	run(resource) {
@@ -20,5 +18,3 @@ class WikikiHtmlRunner {
 }
 
 wikikiUniversals.set("/run/html.ujs", new WikikiHtmlRunner());
-
-//# sourceURL=wikiki:///run/html.ujs
