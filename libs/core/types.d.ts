@@ -22,7 +22,7 @@ interface WikikiListingOptions {
 	relative?: boolean;
 }
 
-declare module "wikiki:///wikiki.ujs" {
+declare module "wikiki:///core.ujs" {
 	const mod: Wikiki;
 	export = mod;
 }

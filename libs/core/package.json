@@ -10,7 +10,7 @@
   "license": "MIT",
   "resources": [
     {
-      "path": "/wikiki.ujs",
+      "path": "/core.ujs",
       "external": "./core.js"
     }
   ]

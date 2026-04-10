@@ -1,4 +1,4 @@
-const wikiki = require("wikiki:///wikiki.ujs");
+const wikiki = require("wikiki:///core.ujs");
 const html = require("./index.html");
 
 /**

@@ -1,4 +1,4 @@
-const wikiki = require("wikiki:///wikiki.ujs");
+const wikiki = require("wikiki:///core.ujs");
 
 /**
  * @param {WikikiUiElement} ui

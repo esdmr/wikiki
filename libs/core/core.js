@@ -574,4 +574,4 @@ class Wikiki extends EventTarget {
 const wikiki = new Wikiki().setup();
 
 /** @type {Map<string, unknown>} */
-const wikikiUniversals = new Map([["/wikiki.ujs", wikiki]]);
+const wikikiUniversals = new Map([["/core.ujs", wikiki]]);
