@@ -8,62 +8,91 @@ importers:
 
   .: {}
 
-  packages/app-launcher:
+  apps/app-launcher:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../../libs/core
       '@esdmr/wikiki-ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../libs/ui
     devDependencies:
       '@esdmr/wikiki-run-html':
         specifier: workspace:*
-        version: link:../run-html
+        version: link:../../libs/run-html
       '@esdmr/wikiki-run-js':
         specifier: workspace:*
-        version: link:../run-js
+        version: link:../../libs/run-js
 
-  packages/core: {}
-
-  packages/counter-app:
+  apps/counter-app:
     dependencies:
       '@esdmr/wikiki-ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../libs/ui
     devDependencies:
       '@esdmr/wikiki-run-html':
         specifier: workspace:*
-        version: link:../run-html
+        version: link:../../libs/run-html
       '@esdmr/wikiki-run-js':
         specifier: workspace:*
-        version: link:../run-js
+        version: link:../../libs/run-js
 
-  packages/demo:
+  apps/resources-app:
+    dependencies:
+      '@esdmr/wikiki-core':
+        specifier: workspace:*
+        version: link:../../libs/core
+      '@esdmr/wikiki-ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
+    devDependencies:
+      '@esdmr/wikiki-run-html':
+        specifier: workspace:*
+        version: link:../../libs/run-html
+      '@esdmr/wikiki-run-js':
+        specifier: workspace:*
+        version: link:../../libs/run-js
+
+  apps/todo-list-app:
+    dependencies:
+      '@esdmr/wikiki-ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
+    devDependencies:
+      '@esdmr/wikiki-run-html':
+        specifier: workspace:*
+        version: link:../../libs/run-html
+      '@esdmr/wikiki-run-js':
+        specifier: workspace:*
+        version: link:../../libs/run-js
+
+  demos/all-apps:
     dependencies:
       '@esdmr/wikiki-app-launcher':
         specifier: workspace:*
-        version: link:../app-launcher
+        version: link:../../apps/app-launcher
       '@esdmr/wikiki-counter':
         specifier: workspace:*
-        version: link:../counter-app
+        version: link:../../apps/counter-app
       '@esdmr/wikiki-resources':
         specifier: workspace:*
-        version: link:../resources-app
+        version: link:../../apps/resources-app
       '@esdmr/wikiki-run-html':
         specifier: workspace:*
-        version: link:../run-html
+        version: link:../../libs/run-html
       '@esdmr/wikiki-run-js':
         specifier: workspace:*
-        version: link:../run-js
+        version: link:../../libs/run-js
       '@esdmr/wikiki-save':
         specifier: workspace:*
-        version: link:../save
+        version: link:../../libs/save
       '@esdmr/wikiki-todo-list':
         specifier: workspace:*
-        version: link:../todo-list-app
+        version: link:../../apps/todo-list-app
 
-  packages/hooks:
+  libs/core: {}
+
+  libs/hooks:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
@@ -72,29 +101,13 @@ importers:
         specifier: workspace:*
         version: link:../run
 
-  packages/resources-app:
-    dependencies:
-      '@esdmr/wikiki-core':
-        specifier: workspace:*
-        version: link:../core
-      '@esdmr/wikiki-ui':
-        specifier: workspace:*
-        version: link:../ui
-    devDependencies:
-      '@esdmr/wikiki-run-html':
-        specifier: workspace:*
-        version: link:../run-html
-      '@esdmr/wikiki-run-js':
-        specifier: workspace:*
-        version: link:../run-js
-
-  packages/run:
+  libs/run:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
         version: link:../core
 
-  packages/run-css:
+  libs/run-css:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
@@ -103,7 +116,7 @@ importers:
         specifier: workspace:*
         version: link:../run
 
-  packages/run-html:
+  libs/run-html:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
@@ -112,7 +125,7 @@ importers:
         specifier: workspace:*
         version: link:../run
 
-  packages/run-js:
+  libs/run-js:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
@@ -121,26 +134,13 @@ importers:
         specifier: workspace:*
         version: link:../run
 
-  packages/save:
+  libs/save:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*
         version: link:../core
 
-  packages/todo-list-app:
-    dependencies:
-      '@esdmr/wikiki-ui':
-        specifier: workspace:*
-        version: link:../ui
-    devDependencies:
-      '@esdmr/wikiki-run-html':
-        specifier: workspace:*
-        version: link:../run-html
-      '@esdmr/wikiki-run-js':
-        specifier: workspace:*
-        version: link:../run-js
-
-  packages/ui:
+  libs/ui:
     dependencies:
       '@esdmr/wikiki-core':
         specifier: workspace:*

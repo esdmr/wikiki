@@ -1,7 +1,7 @@
 {
   "$schema": "../../tools/packaging/package.schema.json",
   "private": true,
-  "name": "@esdmr/wikiki-demo",
+  "name": "@esdmr/wikiki-demo-all-apps",
   "version": "0.0.0",
   "author": {
     "name": "esdmr",
