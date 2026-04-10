@@ -134,6 +134,15 @@ importers:
         specifier: workspace:*
         version: link:../run
 
+  libs/run-json:
+    dependencies:
+      '@esdmr/wikiki-core':
+        specifier: workspace:*
+        version: link:../core
+      '@esdmr/wikiki-run':
+        specifier: workspace:*
+        version: link:../run
+
   libs/save:
     dependencies:
       '@esdmr/wikiki-core':
