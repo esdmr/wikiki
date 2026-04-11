@@ -94,6 +94,19 @@ importers:
         specifier: workspace:*
         version: link:../../tools/packaging
 
+  demos/hello:
+    dependencies:
+      '@esdmr/wikiki-hooks':
+        specifier: workspace:*
+        version: link:../../libs/hooks
+      '@esdmr/wikiki-run-js':
+        specifier: workspace:*
+        version: link:../../libs/run-js
+    devDependencies:
+      '@esdmr/wikiki-packaging-tool':
+        specifier: workspace:*
+        version: link:../../tools/packaging
+
   libs/core: {}
 
   libs/hooks:

@@ -1,0 +1,31 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-demo-hello",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/hooks/boot/hello.js",
+      "external": "./hello.js"
+    }
+  ],
+  "template": {
+    "type": "external",
+    "src": "./index.html"
+  },
+  "scripts": {
+    "prepare": "wikiki-packaging . dist/index.html"
+  },
+  "dependencies": {
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-hooks": "workspace:*"
+  },
+  "devDependencies": {
+    "@esdmr/wikiki-packaging-tool": "workspace:*"
+  }
+}
