@@ -12,7 +12,7 @@ exports.handleEvent = (ui) => {
 		throw new Error("Resource item is not inside the resources app");
 	}
 
-	const elem = create("/ui/resources/editor/init.js");
+	const elem = create(require.resolve("../editor/init.js"));
 	elem.dataset.path = ui.dataset.path;
 	parent.getSlot("editor").replaceChildren(elem);
 	/** @type {HTMLDialogElement} */ (parent.getSlot("dialog")).showModal();
