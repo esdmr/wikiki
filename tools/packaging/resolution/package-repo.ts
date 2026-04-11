@@ -1,26 +1,8 @@
 import { DepGraph } from "dependency-graph";
-import { readFileSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
-import { parseArgs } from "node:util";
-import type { WikikiResourceInit } from './index.ts';
-
-function resolve(name: string, base: Readonly<URL>) {
-	const require = createRequire(base);
-	const result = require.resolve(name);
-	return pathToFileURL(result);
-}
-
-export class Package {
-	path;
-	manifest;
-
-	constructor(path: Readonly<URL>, manifest: any) {
-		this.path = path;
-		this.manifest = manifest;
-	}
-}
+import { readFileSync } from "fs";
+import type { WikikiResourceInit } from "../generation/resource.ts";
+import { nodeResolve } from "./node-resolve.ts";
+import { Package } from "./package.ts";
 
 export class PackageRepo extends DepGraph<Package> {
 	#nodes = new Set<string>();
@@ -38,7 +20,9 @@ export class PackageRepo extends DepGraph<Package> {
 			this.#nodes.add(id);
 
 			for (const i of Object.keys(pkg.manifest.dependencies ?? {})) {
-				const subpath = this.resolvePackage(resolve(`${i}/package.json`, path));
+				const subpath = this.resolvePackage(
+					nodeResolve(`${i}/package.json`, path),
+				);
 
 				if (subpath) {
 					this.addDependency(id, subpath);
@@ -105,33 +89,4 @@ export class PackageRepo extends DepGraph<Package> {
 			}
 		}
 	}
-}
-
-export function resolveRepo(path: Readonly<URL>) {
-	const repo = new PackageRepo();
-	const root = repo.resolvePackage(path);
-
-	if (!root) {
-		throw new Error(
-			"Given directory/package.json is not a valid Wikiki package",
-		);
-	}
-
-	return repo.rewriteAll();
-}
-
-if (import.meta.main) {
-	const { positionals } = parseArgs({ allowPositionals: true });
-	let path = positionals[0];
-
-	if (!path) {
-		console.error("Missing directory/package.json path.");
-		process.exit(1);
-	}
-
-	if (statSync(path)?.isDirectory()) {
-		path = join(path, "package.json");
-	}
-
-	console.log(resolveRepo(pathToFileURL(path)).resources().toArray());
 }
