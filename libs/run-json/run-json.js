@@ -1,5 +1,6 @@
+/** @implements {WikikiRunner} */
 class WikikiJsonRunner {
-	/** @type {WikikiBuiltinRunner} */
+	/** @type {WikikiRunner['run']} */
 	run(resource) {
 		return JSON.parse(resource.content);
 	}

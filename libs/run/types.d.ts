@@ -1,4 +1,6 @@
-type WikikiBuiltinRunner<T = unknown> = (resource: WikikiResource) => T;
+interface WikikiRunner<T = unknown> {
+	run(resource: WikikiResource): T;
+}
 
 declare module "wikiki:///run.ujs" {
 	const mod: WikikiRunnerDispatch;

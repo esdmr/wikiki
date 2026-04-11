@@ -1,3 +1,4 @@
+/** @implements {WikikiRunner} */
 class WikikiJsRunner {
 	#core;
 	#runnerDispatch;
@@ -57,7 +58,7 @@ class WikikiJsRunner {
 		};
 	}
 
-	/** @type {WikikiBuiltinRunner} */
+	/** @type {WikikiRunner['run']} */
 	run(resource) {
 		const fn = new Function(
 			"require",

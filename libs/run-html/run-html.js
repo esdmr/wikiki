@@ -1,5 +1,6 @@
+/** @implements {WikikiRunner<WikikiHtml>} */
 class WikikiHtmlRunner {
-	/** @type {WikikiBuiltinRunner<WikikiHtml>} */
+	/** @type {WikikiRunner<WikikiHtml>['run']} */
 	run(resource) {
 		return {
 			get text() {
