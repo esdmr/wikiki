@@ -1,4 +1,71 @@
+class WikikiRunnerDispatchError extends Error {}
+
+class WikikiRunnerDispatchNotFoundError extends WikikiRunnerDispatchError {
+	/** @readonly */ path;
+
+	/**
+	 * @param {string | WikikiPath} path
+	 * @param {ErrorOptions} [options]
+	 */
+	constructor(path, options) {
+		super(
+			`Cannot find any resource at ${JSON.stringify(path.toString())} to run`,
+			options,
+		);
+		this.path = path;
+	}
+}
+
+class WikikiRunnerDispatchNoRunnerError extends WikikiRunnerDispatchError {
+	/** @readonly */ kind;
+	/** @readonly */ resource;
+
+	/**
+	 * @param {WikikiResource} resource
+	 * @param {ErrorOptions} [options]
+	 */
+	constructor(resource, options) {
+		super(
+			`Cannot find any runner for kind ${JSON.stringify(resource.kind)} to run the resource at ${JSON.stringify(resource.path)}`,
+			options,
+		);
+		this.kind = resource.kind;
+		this.resource = resource;
+	}
+}
+
+class WikikiRunnerDispatchUnmatchedHookError extends WikikiRunnerDispatchError {
+	/** @readonly */ resource;
+	/** @readonly */ hookName;
+
+	/**
+	 * @param {WikikiResource} resource
+	 * @param {PropertyKey | undefined} hookName
+	 * @param {ErrorOptions} [options]
+	 */
+	constructor(resource, hookName, options) {
+		super(
+			`The resource at ${JSON.stringify(resource.path)} does not provide a hook for ${JSON.stringify(hookName)}`,
+			options,
+		);
+		this.resource = resource;
+		this.hookName = hookName;
+	}
+}
+
 class WikikiRunnerDispatch {
+	/** @readonly */ Error = WikikiRunnerDispatchError;
+	/** @readonly */ WikikiRunnerDispatchError = WikikiRunnerDispatchError;
+	/** @readonly */ NotFoundError = WikikiRunnerDispatchNotFoundError;
+	/** @readonly */ WikikiRunnerDispatchNotFoundError =
+		WikikiRunnerDispatchNotFoundError;
+	/** @readonly */ NoRunnerError = WikikiRunnerDispatchNoRunnerError;
+	/** @readonly */ WikikiRunnerDispatchNoRunnerError =
+		WikikiRunnerDispatchNoRunnerError;
+	/** @readonly */ UnmatchedHookError = WikikiRunnerDispatchUnmatchedHookError;
+	/** @readonly */ WikikiRunnerDispatchUnmatchedHookError =
+		WikikiRunnerDispatchUnmatchedHookError;
+
 	/** @readonly */ #core;
 
 	/** @readonly @type {WeakMap<WikikiResource, unknown>} */
@@ -49,7 +116,7 @@ class WikikiRunnerDispatch {
 	run(resource) {
 		if (!(resource instanceof WikikiResource)) {
 			const resolved = this.#core.read(resource);
-			if (!resolved) return;
+			if (!resolved) throw new WikikiRunnerDispatchNotFoundError(resource);
 			resource = resolved;
 		}
 
@@ -59,7 +126,7 @@ class WikikiRunnerDispatch {
 
 		if (this.#apis.has(resource)) return this.#apis.get(resource);
 		const runner = this.#runners.get(resource.kind);
-		if (!runner) return;
+		if (!runner) throw new WikikiRunnerDispatchNoRunnerError(resource);
 		const api = this.runHook(runner, "run", resource);
 		if (api !== undefined) this.#apis.set(resource, api);
 		return api;
@@ -71,24 +138,32 @@ class WikikiRunnerDispatch {
 	 * @param  {...unknown} args
 	 */
 	runHook(resource, hookName, ...args) {
+		if (!(resource instanceof WikikiResource)) {
+			const resolved = this.#core.read(resource);
+			if (!resolved) throw new WikikiRunnerDispatchNotFoundError(resource);
+			resource = resolved;
+		}
+
 		const api = /** @type {Record<PropertyKey, any>} */ (this.run(resource));
 
-		if ((typeof api !== "object" && typeof api !== "function") || !api) return;
+		if ((typeof api === "object" && api) || typeof api === "function") {
+			if (hookName && hookName in api && typeof api[hookName] === "function") {
+				const result = api[hookName](...args);
+				return result;
+			}
 
-		if (hookName && hookName in api && typeof api[hookName] === "function") {
-			const result = api[hookName](...args);
-			return result;
+			if ("handleEvent" in api && typeof api.handleEvent === "function") {
+				const result = api.handleEvent(...args);
+				return result;
+			}
+
+			if (typeof api === "function") {
+				const result = api(hookName, ...args);
+				return result;
+			}
 		}
 
-		if ("handleEvent" in api && typeof api.handleEvent === "function") {
-			const result = api.handleEvent(...args);
-			return result;
-		}
-
-		if (typeof api === "function") {
-			const result = api(...args);
-			return result;
-		}
+		throw new WikikiRunnerDispatchUnmatchedHookError(resource, hookName);
 	}
 }
 
