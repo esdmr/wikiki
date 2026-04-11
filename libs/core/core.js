@@ -59,7 +59,7 @@ class WikikiPath {
 	}
 
 	/**
-	 * @param {string | WikikiPath} [path='']
+	 * @param {string | WikikiPath} [path=""]
 	 */
 	constructor(path = "") {
 		this.resolve(path);

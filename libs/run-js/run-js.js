@@ -16,7 +16,7 @@ class WikikiJsRunner {
 	 * @param {WikikiResource} resource
 	 */
 	createRequire(resource) {
-		/** @type {WikikiJsRequire['resolve']} */
+		/** @type {WikikiJsRequire["resolve"]} */
 		const resolve = (path) => {
 			if (path.startsWith("wikiki://")) {
 				path = new URL(path).pathname;
@@ -58,7 +58,7 @@ class WikikiJsRunner {
 		};
 	}
 
-	/** @type {WikikiRunner['run']} */
+	/** @type {WikikiRunner["run"]} */
 	run(resource) {
 		const fn = new Function(
 			"require",

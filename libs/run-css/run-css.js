@@ -1,6 +1,6 @@
 /** @implements {WikikiRunner<WikikiCss>} */
 class WikikiCssRunner {
-	/** @type {WikikiRunner<WikikiCss>['run']} */
+	/** @type {WikikiRunner<WikikiCss>["run"]} */
 	run(resource) {
 		return {
 			get text() {
