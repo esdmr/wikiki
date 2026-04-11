@@ -14,15 +14,18 @@
     "src": "./index.html"
   },
   "scripts": {
-    "prepare": "node ../../tools/packaging/index.ts . dist/index.html"
+    "prepare": "wikiki-packaging . dist/index.html"
   },
   "dependencies": {
-    "@esdmr/wikiki-run-js": "workspace:*",
-    "@esdmr/wikiki-run-html": "workspace:*",
-    "@esdmr/wikiki-save": "workspace:*",
     "@esdmr/wikiki-app-launcher": "workspace:*",
     "@esdmr/wikiki-counter": "workspace:*",
     "@esdmr/wikiki-resources": "workspace:*",
+    "@esdmr/wikiki-run-html": "workspace:*",
+    "@esdmr/wikiki-run-js": "workspace:*",
+    "@esdmr/wikiki-save": "workspace:*",
     "@esdmr/wikiki-todo-list": "workspace:*"
+  },
+  "devDependencies": {
+    "@esdmr/wikiki-packaging-tool": "workspace:*"
   }
 }

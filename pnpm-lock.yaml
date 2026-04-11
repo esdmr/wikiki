@@ -89,6 +89,10 @@ importers:
       '@esdmr/wikiki-todo-list':
         specifier: workspace:*
         version: link:../../apps/todo-list-app
+    devDependencies:
+      '@esdmr/wikiki-packaging-tool':
+        specifier: workspace:*
+        version: link:../../tools/packaging
 
   libs/core: {}
 
