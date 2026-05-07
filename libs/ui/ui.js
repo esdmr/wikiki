@@ -35,8 +35,9 @@ class WikikiUiElement extends HTMLElement {
 		}
 	}
 
-	disconnectedCallback() {
+	async disconnectedCallback() {
 		try {
+			await undefined;
 			if (this.isConnected || !this.#isSetup) return;
 			this.#isSetup = false;
 			this.#uninitialize();
