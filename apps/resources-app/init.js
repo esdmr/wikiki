@@ -17,3 +17,5 @@ exports.apply = (ui) => {
 		}),
 	);
 };
+
+exports.handleEvent = exports.apply;
