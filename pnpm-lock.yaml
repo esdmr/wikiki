@@ -52,6 +52,9 @@ importers:
       '@esdmr/wikiki-run-js':
         specifier: workspace:*
         version: link:../../libs/run-js
+      '@esdmr/wikiki-save':
+        specifier: workspace:*
+        version: link:../../libs/save
 
   apps/todo-list-app:
     dependencies:

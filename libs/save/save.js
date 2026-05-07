@@ -1,5 +1,33 @@
 class WikikiSaver {
+	#inhibitors = 0;
+
+	get inhibitors() {
+		return this.#inhibitors;
+	}
+
+	inhibitSave() {
+		this.#inhibitors++;
+		console.debug(
+			`Started inhibiting saving. (There ${this.#inhibitors === 1 ? "is 1 inhibitor" : "are " + this.#inhibitors + " inhibitors"} currently.)`,
+		);
+	}
+
+	uninhibitSave() {
+		if (this.#inhibitors <= 0) return;
+		this.#inhibitors--;
+		console.debug(
+			`Stopped inhibiting saving. (There ${this.#inhibitors === 1 ? "is 1 inhibitor" : "are " + this.#inhibitors + " inhibitors"} currently.)`,
+		);
+	}
+
 	save() {
+		if (this.#inhibitors > 0) {
+			console.warn("Cannot save. Saving is inhibited.");
+			return;
+		}
+
+		console.info("Saving...");
+
 		const fileName = location.pathname
 			.replace(/.*\//, "")
 			.replace(/(?<!.html)$/, ".html");

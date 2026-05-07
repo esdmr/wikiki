@@ -64,10 +64,17 @@
   },
   "peerDependencies": {
     "@esdmr/wikiki-run-js": "workspace:*",
-    "@esdmr/wikiki-run-html": "workspace:*"
+    "@esdmr/wikiki-run-html": "workspace:*",
+    "@esdmr/wikiki-save": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@esdmr/wikiki-save": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@esdmr/wikiki-run-js": "workspace:*",
-    "@esdmr/wikiki-run-html": "workspace:*"
+    "@esdmr/wikiki-run-html": "workspace:*",
+    "@esdmr/wikiki-save": "workspace:*"
   }
 }

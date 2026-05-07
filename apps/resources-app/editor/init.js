@@ -5,6 +5,10 @@ const html = require("./index.html");
  * @param {WikikiUiElement} ui
  */
 exports.apply = (ui) => {
+	try {
+		require("wikiki:///save.ujs").inhibitSave();
+	} catch {}
+
 	ui.subinitialize(html);
 
 	const form = /** @type {HTMLFormElement} */ (ui.getSlot("form"));
