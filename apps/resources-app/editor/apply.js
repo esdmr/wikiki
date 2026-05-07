@@ -9,9 +9,14 @@ exports.handleEvent = (ui, event) => {
 		/** @type {HTMLFormElement} */ (event.target),
 		event.submitter,
 	);
-	const resource = new wikiki.Resource({
-		path: String(data.get("path")),
-		content: String(data.get("content")),
-	});
-	wikiki.write(resource);
+	const path = String(data.get("path"));
+	const content = String(data.get("content"));
+	const resource = wikiki.read(path);
+
+	if (data.get("action") === "write" && resource) {
+		resource.content = content;
+		return;
+	}
+
+	wikiki.write(new wikiki.Resource({ path, content }));
 };

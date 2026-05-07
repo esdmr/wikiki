@@ -19,7 +19,14 @@ exports.apply = (ui) => {
 
 	path.value = ui.dataset.path;
 	const resource = wikiki.read(ui.dataset.path);
-	if (!resource) return;
+
+	if (!resource) {
+		/** @type {HTMLButtonElement} */ (ui.getSlot("write")).hidden = true;
+		/** @type {HTMLButtonElement} */ (ui.getSlot("replace")).textContent =
+			"Apply";
+		return;
+	}
+
 	path.value = resource.path;
 	content.value = resource.content;
 };
