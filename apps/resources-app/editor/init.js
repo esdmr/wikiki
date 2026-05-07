@@ -5,8 +5,6 @@ const html = require("./index.html");
  * @param {WikikiUiElement} ui
  */
 exports.apply = (ui) => {
-	if (!ui.dataset.path) return;
-
 	ui.subinitialize(html);
 
 	const form = /** @type {HTMLFormElement} */ (ui.getSlot("form"));
@@ -17,13 +15,13 @@ exports.apply = (ui) => {
 		form.elements.namedItem("content")
 	);
 
-	path.value = ui.dataset.path;
-	const resource = wikiki.read(ui.dataset.path);
+	path.value = ui.dataset.path || "";
+	const resource = ui.dataset.path ? wikiki.read(ui.dataset.path) : undefined;
 
 	if (!resource) {
 		/** @type {HTMLButtonElement} */ (ui.getSlot("write")).hidden = true;
 		/** @type {HTMLButtonElement} */ (ui.getSlot("replace")).textContent =
-			"Apply";
+			"Create";
 		return;
 	}
 
