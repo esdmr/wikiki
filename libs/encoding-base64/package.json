@@ -1,0 +1,21 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-encoding-base64",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/encoding/base64.ujs",
+      "external": "./base64.js"
+    },
+    {
+      "path": "/encoding/base64url.ujs",
+      "external": "./base64url.js"
+    }
+  ]
+}

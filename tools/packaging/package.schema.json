@@ -99,6 +99,11 @@
         },
         "inline": {
           "type": "string"
+        },
+        "dataset": {
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       },
       "required": [

@@ -6,7 +6,11 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
 
   apps/app-launcher:
     dependencies:
@@ -97,6 +101,25 @@ importers:
         specifier: workspace:*
         version: link:../../tools/packaging
 
+  demos/encoding-test:
+    dependencies:
+      '@esdmr/wikiki-encoding':
+        specifier: workspace:*
+        version: link:../../libs/encoding
+      '@esdmr/wikiki-encoding-base64':
+        specifier: workspace:*
+        version: link:../../libs/encoding-base64
+      '@esdmr/wikiki-hooks':
+        specifier: workspace:*
+        version: link:../../libs/hooks
+      '@esdmr/wikiki-run-js':
+        specifier: workspace:*
+        version: link:../../libs/run-js
+    devDependencies:
+      '@esdmr/wikiki-packaging-tool':
+        specifier: workspace:*
+        version: link:../../tools/packaging
+
   demos/hello:
     dependencies:
       '@esdmr/wikiki-hooks':
@@ -111,6 +134,17 @@ importers:
         version: link:../../tools/packaging
 
   libs/core: {}
+
+  libs/encoding:
+    dependencies:
+      '@esdmr/wikiki-core':
+        specifier: workspace:*
+        version: link:../core
+      '@esdmr/wikiki-run':
+        specifier: workspace:*
+        version: link:../run
+
+  libs/encoding-base64: {}
 
   libs/hooks:
     dependencies:
@@ -378,6 +412,11 @@ packages:
     resolution: {integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==}
     engines: {node: '>=20'}
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
@@ -604,6 +643,8 @@ snapshots:
   tr46@6.0.0:
     dependencies:
       punycode: 2.3.1
+
+  typescript@6.0.3: {}
 
   undici-types@6.21.0: {}
 

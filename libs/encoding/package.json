@@ -1,0 +1,21 @@
+{
+  "$schema": "../../tools/packaging/package.schema.json",
+  "private": true,
+  "name": "@esdmr/wikiki-encoding",
+  "version": "0.0.0",
+  "author": {
+    "name": "esdmr",
+    "url": "https://github.com/esdmr"
+  },
+  "license": "MIT",
+  "resources": [
+    {
+      "path": "/encoding.ujs",
+      "external": "./encoding.js"
+    }
+  ],
+  "dependencies": {
+    "@esdmr/wikiki-core": "workspace:*",
+    "@esdmr/wikiki-run": "workspace:*"
+  }
+}

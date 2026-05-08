@@ -4,11 +4,11 @@ import type { Package } from "../resolution/package.ts";
 import type { WikikiSource } from "./source.ts";
 
 export interface WikikiResourceInit {
-	element?: HTMLScriptElement;
 	path?: string;
 	source?: WikikiSource;
 	external?: string;
 	inline?: string;
+	dataset?: Record<string, string>;
 }
 
 function createResource(
@@ -18,6 +18,11 @@ function createResource(
 	if (!init) return;
 
 	const element = window.document.createElement("script");
+
+	for (const [k, v] of Object.entries(init.resource.dataset ?? {})) {
+		element.dataset[k] = v;
+	}
+
 	element.dataset.path = init.resource.path ?? "";
 
 	const lastSlash = element.dataset.path.lastIndexOf("/");
