@@ -101,25 +101,6 @@ importers:
         specifier: workspace:*
         version: link:../../tools/packaging
 
-  demos/encoding-test:
-    dependencies:
-      '@esdmr/wikiki-encoding':
-        specifier: workspace:*
-        version: link:../../libs/encoding
-      '@esdmr/wikiki-encoding-base64':
-        specifier: workspace:*
-        version: link:../../libs/encoding-base64
-      '@esdmr/wikiki-hooks':
-        specifier: workspace:*
-        version: link:../../libs/hooks
-      '@esdmr/wikiki-run-js':
-        specifier: workspace:*
-        version: link:../../libs/run-js
-    devDependencies:
-      '@esdmr/wikiki-packaging-tool':
-        specifier: workspace:*
-        version: link:../../tools/packaging
-
   demos/hello:
     dependencies:
       '@esdmr/wikiki-hooks':
@@ -145,6 +126,8 @@ importers:
         version: link:../run
 
   libs/encoding-base64: {}
+
+  libs/encoding-hex: {}
 
   libs/hooks:
     dependencies:
