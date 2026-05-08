@@ -7,7 +7,7 @@ class WikikiHexEncoding {
 
 	/** @type {WikikiEncoding['decode']} */
 	decode(text) {
-		return Uint8Array.fromHex(text).buffer;
+		return Uint8Array.fromHex(text.trim()).buffer;
 	}
 }
 

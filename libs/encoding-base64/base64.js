@@ -19,7 +19,7 @@ class WikikiBase64Encoding {
 
 	/** @type {WikikiEncoding['decode']} */
 	decode(text) {
-		return Uint8Array.fromBase64(text, this.#decodeOptions).buffer;
+		return Uint8Array.fromBase64(text.trim(), this.#decodeOptions).buffer;
 	}
 }
 
